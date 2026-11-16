@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Icono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
 import { colones } from "@/lib/vacunas";
+import { Mapa } from "@/components/mapa";
 
 export default async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const { supabase } = await sesion();
@@ -25,6 +26,14 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
         </div>
         {cita && <a href={cita} className="boton w-full">Solicitar cita</a>}
       </header>
+
+      <section aria-labelledby="t-mapa" className="tarjeta space-y-2">
+        <h2 id="t-mapa" className="font-semibold">Ubicación</h2>
+        <Mapa
+          consulta={`${c.nombre}, ${c.direccion ?? c.zona ?? ""}, Costa Rica`}
+          titulo={`Mapa de ${c.nombre}`}
+        />
+      </section>
 
       <section className="tarjeta" aria-labelledby="t-horario">
         <h2 id="t-horario" className="font-semibold">Horario de atención</h2>

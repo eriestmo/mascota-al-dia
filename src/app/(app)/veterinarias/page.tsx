@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
 import { colones } from "@/lib/vacunas";
+import { Mapa } from "@/components/mapa";
 
 export const metadata: Metadata = { title: "Veterinarias" };
 
@@ -31,7 +32,7 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
         {e && <input type="hidden" name="e" value="1" />}
         <button className="boton">Buscar</button>
       </form>
-      <div className="md:grid md:grid-cols-[16rem_1fr] md:items-start md:gap-6">
+      <div className="md:grid md:grid-cols-[16rem_1fr] md:items-start md:gap-6 xl:grid-cols-[16rem_1fr_22rem]">
         <aside className="space-y-3 md:rounded-2xl md:border md:border-borde md:bg-white md:p-4" aria-label="Filtros">
           <h2 className="hidden font-semibold md:block">Filtros</h2>
           <Link href={`/veterinarias?${new URLSearchParams({ ...(q && { q }), ...(!e && { e: "1" }) })}`} aria-current={e ? "true" : undefined}
@@ -44,7 +45,7 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
         <div className="mt-4 space-y-3 md:mt-0">
           {error && <p role="alert" className="tarjeta text-error">No se pudo cargar el directorio. Recargá la página.</p>}
           <p className="text-sm text-tenue" role="status">{clinicas.length === 1 ? "1 resultado" : `${clinicas.length} resultados`}</p>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-1">
         {clinicas.map((c) => {
           const consulta = (c.servicios as Servicio[]).find((s) => s.nombre.toLowerCase().startsWith("consulta"));
           return (
@@ -67,6 +68,13 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
       {clinicas.length === 0 && !error && <p className="tarjeta text-tenue">Ninguna veterinaria coincide. Probá con otra palabra o quitá el filtro.</p>}
       <p className="text-xs text-tenue">*Precios de referencia informados por cada clínica; pueden variar.</p>
         </div>
+        {clinicas[0] && (
+          <Mapa
+            consulta={`${clinicas[0].nombre}, ${clinicas[0].direccion ?? clinicas[0].zona ?? ""}, Costa Rica`}
+            titulo={`Mapa de ${clinicas[0].nombre}`}
+            className="hidden xl:block xl:h-[32rem]"
+          />
+        )}
       </div>
     </>
   );

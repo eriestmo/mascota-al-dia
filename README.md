@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mascota al Día
 
-## Getting Started
+Carné de vacunas digital para perros y gatos. El dueño ve qué le toca a cada mascota y cuándo; la clínica registra las vacunas que aplica y le llegan al dueño al instante.
 
-First, run the development server:
+Proyecto de SC-305 Diseño de Interfaz Gráfica de Usuarios (Grupo 7), hecho a partir del prototipo en Figma, con la Clínica Veterinaria San Juan como primera clínica.
+
+**En línea:** https://mascota-al-dia.vercel.app
+
+## Qué hace
+
+**Dueños de mascotas**
+- Inicio con las próximas fechas (lo atrasado primero) y botón de emergencias 24/7.
+- Perfil de cada mascota y su carné: atrasada, próxima, al día (con ícono y texto, no solo color).
+- Registrar una vacuna en dos pasos, con la próxima dosis sugerida y confirmación antes de guardar.
+- Directorio y ficha de veterinarias (horario, servicios, precios de referencia, llamar, WhatsApp, cómo llegar).
+- Código de 6 caracteres por mascota para compartir el historial con la clínica.
+
+**Clínicas**
+- Buscan la mascota con el código que les dicta el dueño, ven su historial y registran vacunas.
+- Cada clínica ve solo lo que ella registró; el dueño ve todo, pero no puede editar lo que registró la clínica.
+
+## Tecnología
+
+- Next.js 16 (App Router) y Tailwind CSS 4, en Vercel.
+- Supabase: Postgres con seguridad por fila (RLS), autenticación por correo.
+- Sin otras dependencias.
+
+## Correr en local
+
+Requisitos: Node 20+, Docker y la CLI de Supabase.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+supabase start                 # base de datos local con el esquema y las clínicas
+supabase status -o env         # copiar API_URL, ANON_KEY y SERVICE_ROLE_KEY a .env.local
+npm run demo                   # cuentas de ejemplo (dueño y clínica)
+npm run dev                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...    # solo para scripts, nunca para la app
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pruebas
 
-## Learn More
+```bash
+npm test
+```
 
-To learn more about Next.js, take a look at the following resources:
+- Lógica de fechas, estados y el flujo de registro de vacunas (`src/lib/logica.test.ts`).
+- Seguridad de la base de datos contra Supabase local (`scripts/probar-rls.mjs`): que nadie vea ni edite lo ajeno.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estructura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+supabase/migrations/   esquema, seguridad por fila y funciones
+src/lib/               lógica sin interfaz (fechas, estados, flujo de registro)
+src/app/(app)/         pantallas con sesión
+src/app/login/         ingreso y registro
+src/components/        piezas de interfaz compartidas
+scripts/               datos de ejemplo, prueba de seguridad, alta de personal de clínica
+```
 
-## Deploy on Vercel
+## Dar acceso a una clínica
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+La persona se registra en la app como cualquier usuario. Luego, con las claves de producción:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+node --env-file=.env.produccion scripts/hacer-clinica.mjs correo@clinica.com san-juan
+```

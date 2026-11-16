@@ -85,7 +85,8 @@ export default async function Mascotas({ searchParams }: { searchParams: Promise
 
           <section className="tarjeta" aria-labelledby="t-compartir">
             <h2 id="t-compartir" className="flex items-center gap-2 font-semibold"><Icono n="escudo" className="text-primario" /> Compartir historial con el veterinario</h2>
-            <p className="mt-1 text-sm text-tenue">Dictale este código a la clínica. Con él puede ver el historial de {m.nombre} y registrar las vacunas que le aplique.</p>
+            <Link href={`/mascotas/${m.id}/historial`} className="boton-2 mt-3 w-full"><Icono n="escudo" className="size-4" /> Carné en PDF para el veterinario</Link>
+            <p className="mt-3 text-sm text-tenue">O dictale este código a la clínica. Con él puede ver el historial de {m.nombre} y registrar las vacunas que le aplique.</p>
             <p className="mt-3 rounded-xl bg-fondo py-3 text-center font-mono text-3xl font-bold tracking-[0.3em]">
               <span className="sr-only">Código: {m.codigo.split("").join(" ")}</span>
               <span aria-hidden="true">{m.codigo}</span>

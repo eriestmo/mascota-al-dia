@@ -40,3 +40,8 @@ body {
   .etiqueta { @apply block text-sm font-semibold; }
   .enlace { @apply font-semibold text-primario underline-offset-2 hover:underline; }
 }
+
+@media print {
+  body { background: white; }
+  @page { margin: 14mm; }
+}

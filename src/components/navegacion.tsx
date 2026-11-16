@@ -41,7 +41,7 @@ export function Navegacion({ rol, variante }: { rol: string; variante: "inferior
   if (ruta.endsWith("/nueva")) return null;
 
   return (
-    <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-10 flex border-t border-borde bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-10 flex border-t border-borde bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden">
       {pestanas.map((p) => (
         <Link key={p.href} href={p.href} aria-current={activa(p.href) ? "page" : undefined}
           className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs ${activa(p.href) ? "font-bold text-primario" : "text-tenue"}`}>

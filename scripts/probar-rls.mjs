@@ -127,7 +127,10 @@ assert.ok((await carlos.c.from("recordatorios_enviados").select()).data.length =
 
 // Sin sesión: directorio de clínicas sí, datos privados no.
 const anonimo = createClient(url, anon);
-assert.equal((await anonimo.from("clinicas").select()).data.length, 3);
+const anonClinicas = await anonimo.from("clinicas").select();
+const adminClinicasCnt = (await admin.from("clinicas").select("id", { count: "exact", head: true })).count;
+assert.equal(anonClinicas.data.length, adminClinicasCnt);
+assert.ok(adminClinicasCnt >= 1);
 assert.equal((await anonimo.from("mascotas").select()).data.length, 0);
 assert.equal((await anonimo.from("vacunas").select()).data.length, 0);
 

@@ -3,10 +3,19 @@
 import { createClient } from "@supabase/supabase-js";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-if (!/127\.0\.0\.1|localhost/.test(url) && process.argv[2] !== "--remoto")
+const remoto = !/127\.0\.0\.1|localhost/.test(url);
+if (remoto && process.argv[2] !== "--remoto")
   throw new Error(`Base remota (${url}). Si de verdad es un proyecto de prueba, agregá --remoto.`);
 const admin = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY);
-const CLAVE = "demo-2026";
+let CLAVE;
+if (remoto) {
+  CLAVE = process.env.DEMO_CLAVE;
+  if (!CLAVE || CLAVE.length < 12) {
+    throw new Error("En producción definí DEMO_CLAVE (12+ caracteres) en .env.produccion.");
+  }
+} else {
+  CLAVE = "demo-2026";
+}
 const ok = ({ data, error }) => { if (error) throw error; return data; };
 
 const hoy = new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Costa_Rica" }).format(new Date()) + "T00:00:00Z");
@@ -44,6 +53,6 @@ ok(await admin.from("vacunas").insert([
   v(michi, "Triple felina", -337, 28),
 ]));
 
-console.log(`Listo. Contraseña de ambas cuentas: ${CLAVE}
+console.log(`Listo. Contraseña de ambas cuentas: ${remoto ? 'la de DEMO_CLAVE en .env.produccion' : CLAVE}
   Dueño:   carlos@demo.local  (código de Rocky: ${rocky.codigo})
   Clínica: clinica@demo.local (Clínica Veterinaria San Juan)`);

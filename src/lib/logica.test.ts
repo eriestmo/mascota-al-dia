@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { inicial, reducir, type Estado, type Evento } from "./registro.ts";
 import { armarCorreo } from "./correo.ts";
+import { aSlug, esAdmin, parsearServicios } from "./admin-puro.ts";
 import { colones, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
 
 const HOY = "2026-11-05";
@@ -70,4 +71,17 @@ test("correo de recordatorio: asunto sin escapar, HTML escapado", () => {
   assert.ok(c.html.includes("Ana"));
   assert.equal(armarCorreo({ ...r, dias: 1 }, "x").asunto.startsWith("Mañana"), true);
   assert.equal(armarCorreo({ ...r, dias: 0 }, "x").asunto.startsWith("Hoy"), true);
+});
+
+test("admin: slug, servicios y lista de administradores", () => {
+  assert.equal(aSlug("  Clínica Veterinaria Ñandú & Cía. "), "clinica-veterinaria-nandu-cia");
+  assert.deepEqual(parsearServicios("Consulta general: ₡18 000\n\nVacunas: 12000"), [{ nombre: "Consulta general", desde: 18000 }, { nombre: "Vacunas", desde: 12000 }]);
+  assert.throws(() => parsearServicios("Consulta 18000"));
+  assert.throws(() => parsearServicios(": 100"));
+  assert.throws(() => parsearServicios("Vacunas: gratis"));
+  process.env.ADMIN_CORREOS = " Eric@Ejemplo.com , otra@x.com";
+  assert.equal(esAdmin("eric@ejemplo.com "), true);
+  assert.equal(esAdmin("nadie@x.com"), false);
+  process.env.ADMIN_CORREOS = "";
+  assert.equal(esAdmin("eric@ejemplo.com"), false);
 });

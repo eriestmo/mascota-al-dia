@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Colores del UI Kit del Figma (Átomos · Color). */
+@theme {
+  --color-primario: #116cb3;
+  --color-primario-oscuro: #0f5f9e;
+  --color-celeste: #65b4e4;
+  --color-carbon: #25323a;
+  --color-tenue: #5b6770;
+  --color-fondo: #f4f7fa;
+  --color-borde: #dee3e8;
+  --color-borde-campo: #8a949c; /* 3.09:1 sobre blanco (WCAG 1.4.11) */
+  --color-exito: #1b7a3e;
+  --color-exito-suave: #e3f4e9;
+  --color-aviso: #875400;
+  --color-aviso-suave: #fff1c2;
+  --color-error: #b53426; /* 4.95:1 sobre error-suave */
+  --color-error-suave: #fde3e0;
+  --color-info-suave: #dcebf7;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-carbon);
+}
+
+/* tabindex=-1 = foco movido por código (títulos, avisos): sin recuadro. */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .tarjeta { @apply rounded-2xl border border-borde bg-white p-4; }
+  .boton { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primario px-5 font-semibold text-white hover:bg-primario-oscuro disabled:opacity-50; }
+  .boton-2 { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primario bg-white px-5 font-semibold text-primario hover:bg-info-suave; }
+  .campo { @apply mt-1 block min-h-12 w-full rounded-xl border border-borde-campo bg-white px-3 text-base focus:border-primario; }
+  .campo[aria-invalid="true"] { @apply border-2 border-error; }
+  .etiqueta { @apply block text-sm font-semibold; }
+  .enlace { @apply font-semibold text-primario underline-offset-2 hover:underline; }
 }

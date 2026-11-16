@@ -22,7 +22,7 @@ export default async function Clinica({ searchParams }: { searchParams: Promise<
   const mascota = halladas?.[0];
 
   if (mascota && registrar)
-    return <Asistente mascotas={[mascota]} mascotaInicial={mascota.id} hoy={hoyCR()} cancelar={`/clinica?codigo=${limpio}`} />;
+    return <Asistente mascotas={[mascota]} mascotaInicial={mascota.id} hoy={hoyCR()} cancelar={`/clinica?codigo=${limpio}`} codigo={limpio} />;
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
@@ -36,7 +36,7 @@ export default async function Clinica({ searchParams }: { searchParams: Promise<
         <label className="etiqueta" htmlFor="codigo">Código de la mascota</label>
         <p className="text-sm text-tenue">El dueño lo ve en su app, en el perfil de la mascota.</p>
         <div className="flex gap-2">
-          <input id="codigo" name="codigo" required defaultValue={limpio} maxLength={6} autoComplete="off" autoCapitalize="characters" className="campo mt-0 font-mono text-xl tracking-widest uppercase" />
+          <input id="codigo" name="codigo" required defaultValue={limpio} maxLength={8} autoComplete="off" autoCapitalize="characters" className="campo mt-0 font-mono text-xl tracking-widest uppercase" />
           <button className="boton"><Icono n="buscar" /> Buscar</button>
         </div>
       </form>

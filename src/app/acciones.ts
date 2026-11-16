@@ -92,18 +92,29 @@ export async function eliminarMascota(_: Resultado, f: FormData): Promise<Result
 }
 
 /** Paso final del asistente. Devuelve a dónde ir o el error; no usa redirect() porque se llama fuera de un <form>. */
-export async function guardarVacuna(d: Datos): Promise<{ destino: string } | { error: string }> {
+export async function guardarVacuna(d: Datos, codigo?: string): Promise<{ destino: string } | { error: string }> {
   const { supabase, perfil } = await sesion();
   if (Object.keys(validar(d, hoyCR())).length) return { error: "Hay datos inválidos. Volvé y revisalos." };
-  const { error } = await supabase.from("vacunas").insert({
-    mascota_id: d.mascotaId,
-    nombre: d.nombre.trim(),
-    aplicada: d.aplicada,
-    proxima_dosis: d.proxima || null,
-    lote: d.lote.trim() || null,
-    clinica_id: perfil.clinica_id, // null para dueños; la base lo exige vía RLS
-  });
-  if (error) return { error: "No se pudo guardar la vacuna. Revisá tu conexión e intentá de nuevo." };
+  if (perfil.rol === "clinica") {
+    if (!codigo) return { error: "Falta el código de la mascota." };
+    const { error } = await supabase.rpc("registrar_vacuna_clinica", {
+      p_codigo: codigo,
+      p_nombre: d.nombre.trim(),
+      p_aplicada: d.aplicada,
+      p_proxima: d.proxima || undefined,
+      p_lote: d.lote.trim() || undefined,
+    });
+    if (error) return { error: "No se pudo guardar la vacuna. Revisá tu conexión e intentá de nuevo." };
+  } else {
+    const { error } = await supabase.from("vacunas").insert({
+      mascota_id: d.mascotaId,
+      nombre: d.nombre.trim(),
+      aplicada: d.aplicada,
+      proxima_dosis: d.proxima || null,
+      lote: d.lote.trim() || null,
+    });
+    if (error) return { error: "No se pudo guardar la vacuna. Revisá tu conexión e intentá de nuevo." };
+  }
   revalidatePath("/", "layout");
   return { destino: perfil.rol === "clinica" ? "/clinica?ok=1" : `/vacunas?m=${d.mascotaId}&ok=1` };
 }

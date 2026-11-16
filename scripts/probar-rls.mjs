@@ -17,7 +17,7 @@ async function usuario(nombre) {
   return { c, id: data.user.id };
 }
 
-const hoy = new Date();
+const hoy = new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Costa_Rica" }).format(new Date()) + "T00:00:00Z"); // misma fecha que la base (hora CR)
 const fecha = (dias) => new Date(hoy.getTime() + dias * 864e5).toISOString().slice(0, 10);
 
 const carlos = await usuario("carlos");
@@ -35,6 +35,7 @@ assert.ifError((await admin.from("perfiles").update({ rol: "clinica", clinica_id
 const { data: rocky, error: e1 } = await carlos.c.from("mascotas")
   .insert({ dueno_id: carlos.id, nombre: "Rocky", especie: "perro" }).select().single();
 assert.ifError(e1);
+assert.equal(rocky.codigo.length, 8);
 assert.ifError((await carlos.c.from("vacunas").insert([
   { mascota_id: rocky.id, nombre: "Desparasitación", aplicada: fecha(-120), proxima_dosis: fecha(-16) },
   { mascota_id: rocky.id, nombre: "Antirrábica", aplicada: fecha(-358), proxima_dosis: fecha(7) },
@@ -68,10 +69,33 @@ const { data: hallada } = await vetSJ.c.rpc("buscar_mascota_por_codigo", { p_cod
 assert.equal(hallada[0].nombre, "Rocky");
 
 // Clínica registra vacuna; no puede hacerlo a nombre de otra clínica.
-assert.ifError((await vetSJ.c.from("vacunas")
-  .insert({ mascota_id: rocky.id, clinica_id: sj, nombre: "Bordetella", aplicada: fecha(0), proxima_dosis: fecha(365) })).error);
+// (a) Inserción directa ahora falla
 assert.ok((await vetSJ.c.from("vacunas")
-  .insert({ mascota_id: rocky.id, clinica_id: pat, nombre: "Falsa", aplicada: fecha(0) })).error);
+  .insert({ mascota_id: rocky.id, clinica_id: sj, nombre: "Bordetella", aplicada: fecha(0), proxima_dosis: fecha(365) })).error);
+// (b) RPC funciona con código válido
+assert.ifError((await vetSJ.c.rpc("registrar_vacuna_clinica", {
+  p_codigo: rocky.codigo,
+  p_nombre: "Bordetella",
+  p_aplicada: fecha(0),
+  p_proxima: fecha(365),
+  p_lote: null,
+})).error);
+// (c) Código inexistente da error
+assert.ok((await vetSJ.c.rpc("registrar_vacuna_clinica", {
+  p_codigo: "ZZZZZZZZ",
+  p_nombre: "X",
+  p_aplicada: fecha(0),
+  p_proxima: null,
+  p_lote: null,
+})).error);
+// (d) Dueño no puede usar la RPC
+assert.ok((await marta.c.rpc("registrar_vacuna_clinica", {
+  p_codigo: rocky.codigo,
+  p_nombre: "Y",
+  p_aplicada: fecha(0),
+  p_proxima: null,
+  p_lote: null,
+})).error);
 
 // Con el código, la clínica ve el historial completo; un dueño ajeno no.
 assert.equal((await vetSJ.c.rpc("historial_por_codigo", { p_codigo: rocky.codigo })).data.length, 4);

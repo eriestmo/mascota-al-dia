@@ -11,7 +11,7 @@ import { Aviso, Icono } from "./ui";
 type Mascota = { id: string; nombre: string; especie: string };
 
 /** Registrar vacuna en dos pasos (M4 formulario → M5 confirmación). Los pasos viven en lib/registro.ts. */
-export function Asistente({ mascotas, mascotaInicial, hoy, cancelar }: { mascotas: Mascota[]; mascotaInicial: string; hoy: string; cancelar: string }) {
+export function Asistente({ mascotas, mascotaInicial, hoy, cancelar, codigo }: { mascotas: Mascota[]; mascotaInicial: string; hoy: string; cancelar: string; codigo?: string }) {
   const [s, enviar] = useReducer(reducir, inicial(mascotaInicial, hoy));
   const id = useId();
   const titulo = useRef<HTMLHeadingElement>(null);
@@ -34,7 +34,7 @@ export function Asistente({ mascotas, mascotaInicial, hoy, cancelar }: { mascota
     enviando.current = true;
     enviar({ tipo: "guardar" });
     try {
-      const r = await guardarVacuna(s.datos);
+      const r = await guardarVacuna(s.datos, codigo);
       if ("destino" in r) return router.push(r.destino); // queda en "guardando" hasta que cambie la página
       enviar({ tipo: "fallo", mensaje: r.error });
     } catch {

@@ -165,6 +165,12 @@ isOneToOne: false
                            },
 "mi_clinica":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"nuevo_codigo":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"registrar_vacuna_clinica":
+{ Args: { "p_aplicada": string,"p_codigo": string,"p_lote"?: string,"p_nombre": string,"p_proxima"?: string }; Returns: string
                            }
           }
           Enums: {

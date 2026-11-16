@@ -20,7 +20,7 @@ export async function proxy(request: NextRequest) {
   );
   const { data: { user } } = await supabase.auth.getUser();
   // /api/ se protege sola (p. ej. el cron con CRON_SECRET).
-  const publica = ["/login", "/auth/", "/api/"].some((r) => request.nextUrl.pathname.startsWith(r));
+  const publica = ["/login", "/auth/", "/api/", "/clinicas"].some((r) => request.nextUrl.pathname.startsWith(r));
   if (!user && !publica) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/login";

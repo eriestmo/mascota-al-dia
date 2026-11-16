@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Aviso } from "@/components/ui";
 import { Formulario } from "./formulario";
 
@@ -20,6 +21,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       </div>
       {p.error === "confirmacion" && <Aviso tipo="error">El enlace de confirmación venció o ya se usó. Ingresá con tu correo y contraseña.</Aviso>}
       <Formulario key={crear ? "crear" : "ingresar"} crear={crear} />
+      <p className="text-center text-sm">¿Tenés una clínica veterinaria? <Link href="/clinicas" className="enlace">Conocé el piloto gratis</Link></p>
     </main>
   );
 }

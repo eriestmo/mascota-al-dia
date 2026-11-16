@@ -30,7 +30,7 @@ export const sesion = cache(async () => {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
   const { data: perfil } = await supabase
-    .from("perfiles").select("nombre, telefono, rol, clinica_id").eq("id", user.id).single();
+    .from("perfiles").select("nombre, telefono, rol, clinica_id, avisos_correo").eq("id", user.id).single();
   if (!perfil) redirect("/login?error=perfil");
   return { supabase, user, perfil };
 });

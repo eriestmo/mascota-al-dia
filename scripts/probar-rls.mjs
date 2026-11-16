@@ -113,6 +113,18 @@ await carlos.c.from("vacunas").delete().eq("id", bord.id);
 await carlos.c.from("vacunas").update({ nombre: "Editada" }).eq("id", bord.id);
 assert.equal((await admin.from("vacunas").select("nombre").eq("id", bord.id).single()).data.nombre, "Bordetella");
 
+// Recordatorios: solo el servidor (service_role) puede pedir la lista; respeta avisos y no repite.
+assert.ok((await carlos.c.rpc("recordatorios_pendientes")).error);
+const deRocky = async () => (await admin.rpc("recordatorios_pendientes")).data.filter((x) => x.mascota === "Rocky" && x.correo.startsWith("carlos-"));
+const rec = await deRocky();
+assert.deepEqual(rec.map((x) => [x.vacuna, x.tipo, x.dias]), [["Antirrábica", "7d", 7]]);
+assert.ifError((await admin.from("recordatorios_enviados").insert({ vacuna_id: rec[0].vacuna_id, tipo: "7d" })).error);
+assert.equal((await deRocky()).length, 0);
+assert.ifError((await admin.from("recordatorios_enviados").delete().eq("vacuna_id", rec[0].vacuna_id)).error);
+assert.ifError((await carlos.c.from("perfiles").update({ avisos_correo: false }).eq("id", carlos.id)).error);
+assert.equal((await deRocky()).length, 0);
+assert.ok((await carlos.c.from("recordatorios_enviados").select()).data.length === 0);
+
 // Sin sesión: directorio de clínicas sí, datos privados no.
 const anonimo = createClient(url, anon);
 assert.equal((await anonimo.from("clinicas").select()).data.length, 3);

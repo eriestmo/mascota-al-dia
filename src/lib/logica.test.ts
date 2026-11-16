@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { inicial, reducir, type Estado, type Evento } from "./registro.ts";
+import { armarCorreo } from "./correo.ts";
 import { colones, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
 
 const HOY = "2026-11-05";
@@ -58,4 +59,15 @@ test("transiciones imposibles se ignoran", () => {
   assert.equal(reducir(guardando, { tipo: "guardar" }), guardando); // sin doble envío
   assert.equal(reducir(guardando, cambiar("nombre", "Otra")), guardando);
   assert.equal(reducir(guardando, { tipo: "editar" }), guardando);
+});
+
+test("correo de recordatorio: asunto sin escapar, HTML escapado", () => {
+  const r = { correo: "a@b.c", dueno: "Ana María", mascota: "Tom & <Jerry>", vacuna: "Antirrábica", proxima_dosis: "2026-11-22", dias: 7, clinica: null };
+  const c = armarCorreo(r, "https://app.test");
+  assert.equal(c.asunto, "En 7 días le toca a Tom & <Jerry>: Antirrábica");
+  assert.ok(c.html.includes("Tom &amp; &lt;Jerry&gt;") && !c.html.includes("<Jerry>"));
+  assert.ok(c.texto.includes("22/11/2026") && c.texto.includes("https://app.test/cuenta"));
+  assert.ok(c.html.includes("Ana"));
+  assert.equal(armarCorreo({ ...r, dias: 1 }, "x").asunto.startsWith("Mañana"), true);
+  assert.equal(armarCorreo({ ...r, dias: 0 }, "x").asunto.startsWith("Hoy"), true);
 });

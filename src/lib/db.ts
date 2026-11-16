@@ -65,14 +65,14 @@ isOneToOne: false
                   ]
                 },"perfiles": {
                   Row: {
-                    "clinica_id": string | null,"id": string,"nombre": string,"rol": string,"telefono": string | null
+                    "avisos_correo": boolean,"clinica_id": string | null,"id": string,"nombre": string,"rol": string,"telefono": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "clinica_id"?: string | null,"id": string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
+                    "avisos_correo"?: boolean,"clinica_id"?: string | null,"id": string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
                   }
                   Update: {
-                    "clinica_id"?: string | null,"id"?: string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
+                    "avisos_correo"?: boolean,"clinica_id"?: string | null,"id"?: string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
                   }
                   Relationships: [
                     {
@@ -80,6 +80,32 @@ isOneToOne: false
       columns: ["clinica_id"]
 isOneToOne: false
       referencedRelation: "clinicas"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"recordatorios_enviados": {
+                  Row: {
+                    "enviado_at": string,"tipo": string,"vacuna_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "enviado_at"?: string,"tipo": string,"vacuna_id": string
+                  }
+                  Update: {
+                    "enviado_at"?: string,"tipo"?: string,"vacuna_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recordatorios_enviados_vacuna_id_fkey"
+      columns: ["vacuna_id"]
+isOneToOne: false
+      referencedRelation: "vacunas"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recordatorios_enviados_vacuna_id_fkey"
+      columns: ["vacuna_id"]
+isOneToOne: false
+      referencedRelation: "vacunas_estado"
       referencedColumns: ["id"]
     }
                   ]
@@ -168,6 +194,11 @@ isOneToOne: false
                            },
 "nuevo_codigo":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"recordatorios_pendientes":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "clinica": string,"correo": string,"dias": number,"dueno": string,"mascota": string,"proxima_dosis": string,"tipo": string,"vacuna": string,"vacuna_id": string
+            }[]
                            },
 "registrar_vacuna_clinica":
 { Args: { "p_aplicada": string,"p_codigo": string,"p_lote"?: string,"p_nombre": string,"p_proxima"?: string }; Returns: string

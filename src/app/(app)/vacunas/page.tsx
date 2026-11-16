@@ -12,7 +12,7 @@ const FILTROS = { todas: "Todas", pendientes: "Pendientes", aplicadas: "Aplicada
 type Filtro = keyof typeof FILTROS;
 
 export default async function Vacunas({ searchParams }: { searchParams: Promise<{ m?: string; f?: string; ok?: string }> }) {
-  const { supabase } = await sesion();
+  const { supabase, perfil } = await sesion();
   const p = await searchParams;
   const { data: mascotas, error: errorMascotas } = await supabase.from("mascotas").select("id, nombre, clinicas(nombre, telefono, whatsapp)").order("created_at");
   if (errorMascotas) return <Aviso tipo="error">No se pudieron cargar tus mascotas. Recargá la página.</Aviso>;
@@ -86,6 +86,14 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
               )} />
             ))}
           </div>
+          <section aria-label="Recordatorios" className="tarjeta flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-fondo text-tenue"><Icono n="reloj" /></span>
+            <p className="min-w-0 flex-1">
+              <span className="block font-semibold">{perfil.avisos_correo ? "Avisos activados" : "Avisos desactivados"}</span>
+              <span className="block text-sm text-tenue">{perfil.avisos_correo ? "7 días y 1 día antes · por correo" : "No te enviamos recordatorios por correo"}</span>
+            </p>
+            <Link href="/cuenta" className="enlace flex min-h-11 items-center">{perfil.avisos_correo ? "Editar" : "Activar"}</Link>
+          </section>
           <Link href={`/vacunas/nueva?m=${m.id}`} className="boton w-full md:w-auto"><Icono n="mas" /> Registrar vacuna</Link>
         </>
       )}

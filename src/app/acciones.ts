@@ -47,7 +47,8 @@ export async function guardarPerfil(_: Resultado, f: FormData): Promise<Resultad
   const { supabase, user } = await sesion();
   const nombre = texto(f, "nombre");
   if (!nombre) return { error: "El nombre no puede quedar vacío." };
-  const { error } = await supabase.from("perfiles").update({ nombre, telefono: texto(f, "telefono") || null }).eq("id", user.id);
+  const { error } = await supabase.from("perfiles")
+    .update({ nombre, telefono: texto(f, "telefono") || null, avisos_correo: f.get("avisos") === "on" }).eq("id", user.id);
   if (error) return { error: "No se pudieron guardar los cambios." };
   revalidatePath("/", "layout");
   return { mensaje: "Cambios guardados." };

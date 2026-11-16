@@ -34,6 +34,7 @@ export function validar(d: Datos, hoy: string): Errores {
   const e: Errores = {};
   if (!d.mascotaId) e.mascotaId = "Elegí la mascota.";
   if (!d.nombre.trim()) e.nombre = "Indicá qué vacuna se aplicó.";
+  else if (d.nombre.trim().length > 80) e.nombre = "Máximo 80 caracteres.";
   if (!esFecha(d.aplicada)) e.aplicada = "Ingresá una fecha válida.";
   else if (d.aplicada > hoy) e.aplicada = "La fecha de aplicación no puede ser futura.";
   if (d.proxima && !esFecha(d.proxima)) e.proxima = "Ingresá una fecha válida.";

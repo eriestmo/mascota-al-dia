@@ -79,7 +79,7 @@ export function Asistente({ mascotas, mascotaInicial, hoy, cancelar, codigo }: {
           </div>
           <div>
             <label htmlFor={`${id}-nombre`} className="etiqueta">Vacuna o tratamiento</label>
-            <input {...campo("nombre")} list={`${id}-catalogo`} autoComplete="off" placeholder="Elegí de la lista o escribila" />
+            <input {...campo("nombre")} maxLength={80} list={`${id}-catalogo`} autoComplete="off" placeholder="Elegí de la lista o escribila" />
             <datalist id={`${id}-catalogo`}>
               {vacunasPara((mascota?.especie ?? "otro") as Especie).map((v) => <option key={v.nombre} value={v.nombre} />)}
             </datalist>
@@ -98,7 +98,7 @@ export function Asistente({ mascotas, mascotaInicial, hoy, cancelar, codigo }: {
           </div>
           <div>
             <label htmlFor={`${id}-lote`} className="etiqueta">Número de lote <span className="font-normal text-tenue">(opcional)</span></label>
-            <input {...campo("lote")} placeholder="Ej. RB-2291" />
+            <input {...campo("lote")} maxLength={40} placeholder="Ej. RB-2291" />
           </div>
           <button className="boton w-full">Continuar</button>
         </form>

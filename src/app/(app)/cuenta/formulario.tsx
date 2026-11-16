@@ -12,7 +12,7 @@ export function FormularioPerfil({ nombre, telefono, correo, avisos }: { nombre:
       <h2 className="font-semibold">Datos personales</h2>
       <p className="text-sm text-tenue">Correo: <span className="font-semibold text-carbon">{correo}</span></p>
       <label className="etiqueta">Nombre
-        <input name="nombre" required defaultValue={nombre} autoComplete="name" className="campo" />
+        <input name="nombre" required maxLength={80} defaultValue={nombre} autoComplete="name" className="campo" />
       </label>
       <label className="etiqueta">Teléfono <span className="font-normal text-tenue">(opcional)</span>
         <input name="telefono" type="tel" defaultValue={telefono} autoComplete="tel" className="campo" />

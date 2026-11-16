@@ -12,7 +12,7 @@ export function FormularioMascota({ mascota: m, clinicas, hoy }: { mascota: Tabl
     <form action={accion} className="tarjeta space-y-4">
       {m && <input type="hidden" name="id" value={m.id} />}
       <label className="etiqueta">Nombre
-        <input name="nombre" required defaultValue={m?.nombre} className="campo" />
+        <input name="nombre" required maxLength={40} defaultValue={m?.nombre} className="campo" />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="etiqueta">Especie

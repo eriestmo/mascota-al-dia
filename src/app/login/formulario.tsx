@@ -12,7 +12,7 @@ export function Formulario({ crear }: { crear: boolean }) {
       <h2 className="text-xl font-semibold">{crear ? "Crear cuenta" : "Iniciar sesión"}</h2>
       {crear && (
         <label className="etiqueta">Tu nombre
-          <input name="nombre" required autoComplete="name" className="campo" />
+          <input name="nombre" required maxLength={80} autoComplete="name" className="campo" />
         </label>
       )}
       <label className="etiqueta">Correo

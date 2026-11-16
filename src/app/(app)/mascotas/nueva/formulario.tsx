@@ -1,5 +1,6 @@
 "use client";
 
+import { enviarSinVaciar } from "@/lib/formulario";
 import Link from "next/link";
 import { useActionState } from "react";
 import { guardarMascota, type Resultado } from "@/app/acciones";
@@ -9,7 +10,7 @@ import type { Tables } from "@/lib/db";
 export function FormularioMascota({ mascota: m, clinicas, hoy }: { mascota: Tables<"mascotas"> | null; clinicas: { id: string; nombre: string }[]; hoy: string }) {
   const [estado, accion, enviando] = useActionState<Resultado, FormData>(guardarMascota, null);
   return (
-    <form action={accion} className="tarjeta space-y-4">
+    <form onSubmit={enviarSinVaciar(accion)} className="tarjeta space-y-4">
       {m && <input type="hidden" name="id" value={m.id} />}
       <label className="etiqueta">Nombre
         <input name="nombre" required maxLength={40} defaultValue={m?.nombre} className="campo" />

@@ -1,5 +1,6 @@
 "use client";
 
+import { enviarSinVaciar } from "@/lib/formulario";
 import { useActionState } from "react";
 import { guardarPerfil, type Resultado } from "@/app/acciones";
 import { Aviso } from "@/components/ui";
@@ -8,7 +9,7 @@ import { Aviso } from "@/components/ui";
 export function FormularioPerfil({ nombre, telefono, correo, avisos }: { nombre: string; telefono: string; correo: string; avisos: boolean | null }) {
   const [estado, accion, enviando] = useActionState<Resultado, FormData>(guardarPerfil, null);
   return (
-    <form action={accion} className="tarjeta space-y-4">
+    <form onSubmit={enviarSinVaciar(accion)} className="tarjeta space-y-4">
       <h2 className="font-semibold">Datos personales</h2>
       <p className="text-sm text-tenue">Correo: <span className="font-semibold text-carbon">{correo}</span></p>
       <label className="etiqueta">Nombre

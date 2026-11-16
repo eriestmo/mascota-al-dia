@@ -1,5 +1,6 @@
 "use client";
 
+import { enviarSinVaciar } from "@/lib/formulario";
 import Link from "next/link";
 import { useActionState } from "react";
 import { ingresar, registrarse, type Resultado } from "@/app/acciones";
@@ -8,7 +9,7 @@ import { Aviso } from "@/components/ui";
 export function Formulario({ crear }: { crear: boolean }) {
   const [estado, accion, enviando] = useActionState<Resultado, FormData>(crear ? registrarse : ingresar, null);
   return (
-    <form action={accion} className="tarjeta space-y-4">
+    <form onSubmit={enviarSinVaciar(accion)} className="tarjeta space-y-4">
       <h2 className="text-xl font-semibold">{crear ? "Crear cuenta" : "Iniciar sesión"}</h2>
       {crear && (
         <label className="etiqueta">Tu nombre

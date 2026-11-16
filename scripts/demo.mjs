@@ -32,7 +32,8 @@ const sj = ok(await admin.from("clinicas").select("id").eq("slug", "san-juan").s
 
 const carlos = await cuenta("carlos@demo.local", "Carlos Rodríguez");
 const vet = await cuenta("clinica@demo.local", "Dra. Ana Mora");
-ok(await admin.from("perfiles").update({ rol: "clinica", clinica_id: sj }).eq("id", vet));
+ok(await admin.from("perfiles").update({ rol: "clinica", clinica_id: sj }).eq("id", vet));  
+ok(await admin.from("perfiles").update({ avisos_correo: false }).in("id", [carlos, vet])); // desactivar avisos por correo
 
 const creadas = ok(await admin.from("mascotas").insert([
   { dueno_id: carlos, nombre: "Rocky", especie: "perro", raza: "Labrador", sexo: "macho", castrado: true, microchip: "985112000456789", peso_kg: 28, nacimiento: "2023-02-14", clinica_id: sj },

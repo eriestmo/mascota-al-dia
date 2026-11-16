@@ -68,17 +68,19 @@ export function Vacio({ icono, titulo, children }: { icono: NombreIcono; titulo:
 type MascotaChip = { id: string; nombre: string };
 
 /** Selector siempre visible para no confundir mascotas (M2 y M3). */
-export function SelectorMascota({ mascotas, activa, base }: { mascotas: MascotaChip[]; activa: string; base: string }) {
+export function SelectorMascota({ mascotas, activa, base, vertical }: { mascotas: MascotaChip[]; activa: string; base: string; vertical?: boolean }) {
+  // En escritorio puede ser la lista lateral del Figma (D2) en vez de chips.
+  const v = vertical ? " md:w-full md:justify-start md:rounded-xl" : "";
   return (
-    <nav aria-label="Elegir mascota" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <nav aria-label="Elegir mascota" className={`-mx-4 flex gap-2 overflow-x-auto px-4 pb-1${vertical ? " md:mx-0 md:flex-col md:overflow-visible md:px-0 md:pb-0" : ""}`}>
       {mascotas.map((m) => (
         <Link key={m.id} href={`${base}?m=${m.id}`} aria-current={m.id === activa ? "true" : undefined}
-          className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 font-semibold ${m.id === activa ? "border-carbon bg-carbon text-white" : "border-borde bg-white"}`}>
+          className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 font-semibold ${m.id === activa ? "border-carbon bg-carbon text-white" : "border-borde bg-white"}${v}`}>
           <Icono n="huella" className="size-4" />
           {m.nombre}
         </Link>
       ))}
-      <Link href="/mascotas/nueva" className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-dashed border-primario px-4 font-semibold text-primario">
+      <Link href="/mascotas/nueva" className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-dashed border-primario px-4 font-semibold text-primario${v}`}>
         <Icono n="mas" className="size-4" /> Agregar
       </Link>
     </nav>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Eliminar } from "@/components/eliminar";
+import { TablaVacunas } from "@/components/tabla-vacunas";
 import { Aviso, Icono, SelectorMascota, TarjetaVacuna, Vacio } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
 import { fechaCorta } from "@/lib/vacunas";
@@ -43,7 +44,9 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
   return (
     <>
       <h1 className="text-2xl font-bold">Vacunas</h1>
-      <SelectorMascota mascotas={mascotas} activa={m.id} base="/vacunas" />
+      <div className="space-y-6 md:grid md:grid-cols-[16rem_1fr] md:items-start md:gap-6 md:space-y-0">
+      <SelectorMascota mascotas={mascotas} activa={m.id} base="/vacunas" vertical />
+      <div className="space-y-6">
       {p.ok && <Aviso tipo="exito">Vacuna guardada en el carné de {m.nombre}.</Aviso>}
 
       {atrasada && (
@@ -75,7 +78,8 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
             ))}
           </nav>
           {vistas.length === 0 && <p className="tarjeta text-tenue">No hay vacunas en este filtro.</p>}
-          <div className="grid gap-3 md:grid-cols-2">
+          <TablaVacunas vacunas={vistas} accion={(v) => !v.clinica_id && <Eliminar que="vacuna" id={v.id!} resumen="Eliminar" confirmacion="Sí, eliminar" />} />
+          <div className="grid gap-3 md:hidden">
             {vistas.map((v) => (
               <TarjetaVacuna key={v.id} v={v} accion={!v.clinica_id && (
                 <Eliminar que="vacuna" id={v.id!} resumen="Eliminar" confirmacion="Sí, eliminar este registro" />
@@ -85,6 +89,8 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
           <Link href={`/vacunas/nueva?m=${m.id}`} className="boton w-full md:w-auto"><Icono n="mas" /> Registrar vacuna</Link>
         </>
       )}
+      </div>
+      </div>
     </>
   );
 }

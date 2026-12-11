@@ -12,7 +12,7 @@ Proyecto de SC-305 Diseño de Interfaz Gráfica de Usuarios (Grupo 7), hecho a p
 - Inicio con las próximas fechas (lo atrasado primero) y botón de emergencias 24/7.
 - Perfil de cada mascota y su carné: atrasada, próxima, al día (con ícono y texto, no solo color).
 - Registrar una vacuna en dos pasos, con la próxima dosis sugerida y confirmación antes de guardar.
-- Directorio y ficha de veterinarias (horario, servicios, precios de referencia, llamar, WhatsApp, cómo llegar).
+- Directorio y ficha de veterinarias (horario, servicios, llamar, WhatsApp, cómo llegar).
 - Código de 6 caracteres por mascota para compartir el historial con la clínica.
 
 **Clínicas**

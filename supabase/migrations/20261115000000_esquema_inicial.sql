@@ -11,7 +11,7 @@ create table clinicas (
   direccion text,
   horario text,
   atiende_24h boolean not null default false,
-  servicios jsonb not null default '[]',  -- [{"nombre": "...", "desde": 18000}] precios en colones
+  servicios jsonb not null default '[]',  -- [{"nombre": "..."}]
   created_at timestamptz not null default now()
 );
 

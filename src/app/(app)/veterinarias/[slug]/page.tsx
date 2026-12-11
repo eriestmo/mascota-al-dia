@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EstadoHorario, Icono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
-import { abiertaAhora, colones } from "@/lib/vacunas";
+import { abiertaAhora } from "@/lib/vacunas";
 import { Mapa } from "@/components/mapa";
 
 export default async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const { supabase } = await sesion();
   const { data: c } = await supabase.from("clinicas").select("*").eq("slug", (await params).slug).maybeSingle();
   if (!c) notFound();
-  const servicios = c.servicios as { nombre: string; desde: number }[];
+  const servicios = c.servicios as { nombre: string }[];
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
@@ -44,13 +44,10 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
 
       {servicios.length > 0 && (
         <section className="tarjeta" aria-labelledby="t-servicios">
-          <h2 id="t-servicios" className="font-semibold">Servicios y precios de referencia</h2>
-          <dl className="mt-1 divide-y divide-borde">
-            {servicios.map((s) => (
-              <div key={s.nombre} className="flex justify-between gap-4 py-2.5"><dt>{s.nombre}</dt><dd className="font-semibold">desde {colones(s.desde)}</dd></div>
-            ))}
-          </dl>
-          <p className="mt-2 text-xs text-tenue">Precios de referencia informados por la clínica; pueden variar.</p>
+          <h2 id="t-servicios" className="font-semibold">Servicios</h2>
+          <ul className="mt-1 divide-y divide-borde">
+            {servicios.map((s) => <li key={s.nombre} className="py-2.5">{s.nombre}</li>)}
+          </ul>
         </section>
       )}
 

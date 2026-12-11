@@ -12,7 +12,7 @@ const BENEFICIOS: { icono: NombreIcono; titulo: string; texto: string }[] = [
   { icono: "vacuna", titulo: "Registro en segundos", texto: "El dueño te dicta el código de su mascota y registrás la vacuna aplicada. Sin papeles ni hojas de cálculo." },
   { icono: "reloj", titulo: "Recordatorios automáticos", texto: "Cada dueño recibe un correo 7 días y 1 día antes de la próxima dosis. Menos vacunas atrasadas, más citas de vuelta." },
   { icono: "escudo", titulo: "Carné digital para tus clientes", texto: "Ven el historial de cada mascota con su estado (al día, próxima, atrasada) y lo guardan en PDF cuando lo necesitan." },
-  { icono: "mapa", titulo: "Tu clínica en el directorio", texto: "Horario, servicios, precios de referencia, mapa, WhatsApp y botón de emergencias 24/7 para que te encuentren." },
+  { icono: "mapa", titulo: "Tu clínica en el directorio", texto: "Horario, servicios, mapa, WhatsApp y botón de emergencias 24/7 para que te encuentren." },
 ];
 const PASOS = [
   { titulo: "Te damos de alta", texto: "Cargamos los datos de tu clínica y tu personal crea su cuenta. Le damos acceso para registrar vacunas." },

@@ -26,34 +26,14 @@ export function aSlug(nombre: string): string {
   return slug;
 }
 
-export function parsearServicios(texto: string): { nombre: string; desde: number }[] {
-  const lineas = texto.split("\n");
-  const result: { nombre: string; desde: number }[] = [];
-
-  for (const original of lineas) {
-    const linea = original.trim();
-    if (!linea) continue;
-
-    const idx = linea.indexOf(":");
-    if (idx === -1) {
-      throw new Error(`Línea inválida: "${original}"`);
-    }
-
-    const nombre = linea.slice(0, idx).trim();
-    if (!nombre || nombre.length > 60) {
-      throw new Error(`Línea inválida: "${original}"`);
-    }
-
-    const montoStr = linea.slice(idx + 1).trim();
-    const digitos = montoStr.replace(/\D/g, "");
-    const monto = parseInt(digitos, 10);
-
-    if (!digitos || isNaN(monto) || monto <= 0) {
-      throw new Error(`Línea inválida: "${original}"`);
-    }
-
-    result.push({ nombre, desde: monto });
+/** Un servicio por línea; lo que venga después de ":" se descarta (la app no publica montos). */
+export function parsearServicios(texto: string): { nombre: string }[] {
+  const result: { nombre: string }[] = [];
+  for (const original of texto.split("\n")) {
+    const nombre = original.split(":")[0].trim();
+    if (!original.trim()) continue;
+    if (!nombre || nombre.length > 60) throw new Error(`Línea inválida: "${original}"`);
+    result.push({ nombre });
   }
-
   return result;
 }

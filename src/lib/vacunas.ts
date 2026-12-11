@@ -54,9 +54,6 @@ export function plazo(dias: number | null): string {
   return dias < 0 ? `venció hace ${n} ${unidad}` : `${n === 1 ? "falta" : "faltan"} ${n} ${unidad}`;
 }
 
-/** ₡18 000 (espacio fino como separador de miles, uso de Costa Rica). */
-export const colones = (n: number) => `₡${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")}`;
-
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const minutos = (h: string, m: string, ap: string) => (Number(h) % 12 + (ap === "p" ? 12 : 0)) * 60 + Number(m);
 

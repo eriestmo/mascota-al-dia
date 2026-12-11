@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EstadoHorario, Icono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
-import { abiertaAhora, colones } from "@/lib/vacunas";
+import { abiertaAhora } from "@/lib/vacunas";
 import { Mapa } from "@/components/mapa";
 
 export const metadata: Metadata = { title: "Veterinarias" };
 
-type Servicio = { nombre: string; desde: number };
+type Servicio = { nombre: string };
 
 export default async function Veterinarias({ searchParams }: { searchParams: Promise<{ q?: string; e?: string; a?: string }> }) {
   const { supabase } = await sesion();
@@ -60,7 +60,6 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
           <p className="text-sm text-tenue" role="status">{clinicas.length === 1 ? "1 resultado" : `${clinicas.length} resultados`}</p>
       <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-1">
         {clinicas.map((c) => {
-          const consulta = (c.servicios as Servicio[]).find((s) => s.nombre.toLowerCase().startsWith("consulta"));
           return (
             <li key={c.id} className="tarjeta flex flex-col gap-2">
               <h2 className="text-lg font-semibold">{c.nombre}</h2>
@@ -69,7 +68,6 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
               <p className="flex flex-wrap items-center gap-2">
                 <EstadoHorario abierta={c.abierta} />
                 {c.atiende_24h && <span className="rounded-md bg-error-suave px-2 py-0.5 text-xs font-semibold text-error">Emergencias 24/7</span>}
-                {consulta && <span className="text-sm font-semibold">Consulta general desde {colones(consulta.desde)}*</span>}
               </p>
               <div className="mt-auto grid grid-cols-2 gap-2 pt-2">
                 {c.telefono ? <a href={`tel:${c.telefono}`} className="boton-2"><Icono n="telefono" className="size-4" /> Llamar<span className="sr-only"> a {c.nombre}</span></a> : <span />}
@@ -80,7 +78,6 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
         })}
       </ul>
       {clinicas.length === 0 && !error && <p className="tarjeta text-tenue">Ninguna veterinaria coincide. Probá con otra palabra o quitá el filtro.</p>}
-      <p className="text-xs text-tenue">*Precios de referencia informados por cada clínica; pueden variar.</p>
         </div>
         {clinicas[0] && (
           <Mapa

@@ -5,7 +5,7 @@ Paso a paso para mostrar la aplicación (presentación o video) y para correr la
 **Datos de la demostración** (todos ficticios):
 - **Cuenta:** carlos@demo.local, contraseña demo-2026 (Carlos Rodríguez).
 - **Mascotas iniciales:** Rocky (perro, Labrador) y Michi (gato). Canela no viene creada a propósito, porque agregarla es la tarea T3.
-- **Clínica:** Clínica Veterinaria San Juan, Tres Ríos, La Unión. Lunes a sábado de 8:00 a.m. a 8:30 p.m., emergencias 24/7, consulta desde ₡18 000.
+- **Clínica:** Clínica Veterinaria San Juan, Tres Ríos, La Unión. Lunes a sábado de 8:00 a.m. a 8:30 p.m., emergencias 24/7.
 
 ## 0. Preparar (solo la persona que presenta)
 

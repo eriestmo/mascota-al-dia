@@ -68,8 +68,8 @@ export function NuevaClinica() {
       <label className="flex min-h-11 items-center gap-3 font-semibold">
         <input name="atiende_24h" type="checkbox" className="size-5 accent-primario" /> Atiende emergencias 24/7
       </label>
-      <label className="etiqueta">Servicios y precio desde (uno por línea)
-        <textarea name="servicios" rows={4} className="campo py-2" placeholder={"Consulta general: 18000\nVacunas: 12000"} />
+      <label className="etiqueta">Servicios (uno por línea)
+        <textarea name="servicios" rows={4} className="campo py-2" placeholder={"Consulta general\nVacunas"} />
       </label>
       <Mensajes estado={estado} />
       <button className="boton w-full" disabled={pendiente}>{pendiente ? "Guardando…" : "Agregar clínica"}</button>

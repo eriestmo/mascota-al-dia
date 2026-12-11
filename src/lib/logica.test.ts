@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { inicial, reducir, type Estado, type Evento } from "./registro.ts";
 import { armarCorreo } from "./correo.ts";
 import { aSlug, esAdmin, parsearServicios } from "./admin-puro.ts";
-import { abiertaAhora, colones, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
+import { abiertaAhora, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
 
 const HOY = "2026-11-05";
 const correr = (s: Estado, ...evs: Evento[]) => evs.reduce(reducir, s);
@@ -21,9 +21,6 @@ test("fechas", () => {
   assert.equal(plazo(-16), "venció hace 16 días");
   assert.equal(plazo(7), "faltan 7 días");
   assert.equal(plazo(1), "falta 1 día");
-  assert.equal(colones(18000), "₡18 000");
-  assert.equal(colones(900), "₡900");
-  assert.equal(colones(1250000), "₡1 250 000");
   assert.ok(vacunasPara("gato").every((v) => !v.nombre.includes("Bordetella")));
 });
 
@@ -75,10 +72,9 @@ test("correo de recordatorio: asunto sin escapar, HTML escapado", () => {
 
 test("admin: slug, servicios y lista de administradores", () => {
   assert.equal(aSlug("  Clínica Veterinaria Ñandú & Cía. "), "clinica-veterinaria-nandu-cia");
-  assert.deepEqual(parsearServicios("Consulta general: ₡18 000\n\nVacunas: 12000"), [{ nombre: "Consulta general", desde: 18000 }, { nombre: "Vacunas", desde: 12000 }]);
-  assert.throws(() => parsearServicios("Consulta 18000"));
-  assert.throws(() => parsearServicios(": 100"));
-  assert.throws(() => parsearServicios("Vacunas: gratis"));
+  assert.deepEqual(parsearServicios(" Consulta general \n\nVacunas: algo"), [{ nombre: "Consulta general" }, { nombre: "Vacunas" }]);
+  assert.throws(() => parsearServicios(": algo"));
+  assert.throws(() => parsearServicios("x".repeat(61)));
   process.env.ADMIN_CORREOS = " Eric@Ejemplo.com , otra@x.com";
   assert.equal(esAdmin("eric@ejemplo.com "), true);
   assert.equal(esAdmin("nadie@x.com"), false);

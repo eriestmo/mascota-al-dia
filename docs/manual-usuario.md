@@ -100,7 +100,7 @@ Si sale con la **X** antes de guardar, no se guarda nada.
 - Filtros rápidos (tóquelos para activarlos o quitarlos):
   - **Abierta ahora**: solo las que están abiertas en este momento, con la hora de Costa Rica.
   - **Emergencias 24/7**: solo las que atienden emergencias.
-- Cada tarjeta muestra la zona, el horario, si está Abierta o Cerrada ahora, si atiende emergencias y el precio de la consulta. Tiene los botones **Llamar** y **Ver ficha**.
+- Cada tarjeta muestra la zona, el horario, si está Abierta o Cerrada ahora, y si atiende emergencias. Tiene los botones **Llamar** y **Ver ficha**.
 
 ### M7 Ficha de veterinaria
 Ejemplo con la Clínica Veterinaria San Juan:
@@ -109,7 +109,7 @@ Ejemplo con la Clínica Veterinaria San Juan:
 - Atiende emergencias 24/7.
 - Botones: **Llamar**, **WhatsApp**, **Cómo llegar** (abre el mapa).
 - Mapa de ubicación.
-- Servicios y precios de referencia, por ejemplo consulta general desde ₡18 000.
+- Servicios que ofrece, por ejemplo consulta general, vacunas y limpieza dental.
 - Botón principal: **Solicitar cita**.
 
 ### M11 Solicitar cita

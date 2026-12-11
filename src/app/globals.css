@@ -18,6 +18,12 @@
   --color-error-suave: #fde3e0;
   --color-info-suave: #dcebf7;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-titulo: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Tipografía del UI Kit: títulos en Poppins, cuerpo en Inter. */
+@layer base {
+  h1, h2, h3 { font-family: var(--font-titulo); }
 }
 
 body {
@@ -38,6 +44,10 @@ body {
   .campo { @apply mt-1 block min-h-12 w-full rounded-xl border border-borde-campo bg-white px-3 text-base focus:border-primario; }
   .campo[aria-invalid="true"] { @apply border-2 border-error; }
   .etiqueta { @apply block text-sm font-semibold; }
+  /* Interruptor (fila con interruptor del UI Kit): checkbox nativo con role="switch", accesible por teclado. */
+  .interruptor { @apply relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-borde-campo bg-borde transition-colors checked:border-primario checked:bg-primario; }
+  .interruptor::after { content: ""; @apply absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform; }
+  .interruptor:checked::after { @apply translate-x-5; }
   .enlace { @apply font-semibold text-primario underline-offset-2 hover:underline; }
 }
 

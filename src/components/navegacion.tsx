@@ -38,7 +38,7 @@ export function Navegacion({ rol, variante }: { rol: string; variante: "inferior
     );
 
   // Los formularios no llevan navegación inferior para no distraer de la tarea (anotación M4 del Figma).
-  if (ruta.endsWith("/nueva")) return null;
+  if (ruta.endsWith("/nueva") || ruta.endsWith("/cita")) return null;
 
   return (
     <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-10 flex border-t border-borde bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden">

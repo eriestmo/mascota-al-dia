@@ -1,24 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icono } from "@/components/ui";
+import { EstadoHorario, Icono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
-import { colones } from "@/lib/vacunas";
+import { abiertaAhora, colones } from "@/lib/vacunas";
 import { Mapa } from "@/components/mapa";
 
 export const metadata: Metadata = { title: "Veterinarias" };
 
 type Servicio = { nombre: string; desde: number };
 
-export default async function Veterinarias({ searchParams }: { searchParams: Promise<{ q?: string; e?: string }> }) {
+export default async function Veterinarias({ searchParams }: { searchParams: Promise<{ q?: string; e?: string; a?: string }> }) {
   const { supabase } = await sesion();
-  const { q = "", e } = await searchParams;
+  const { q = "", e, a } = await searchParams;
   const { data, error } = await supabase.from("clinicas").select("*").order("nombre");
   const busca = q.trim().toLowerCase();
-  const clinicas = (data ?? []).filter((c) => {
+  const clinicas = (data ?? []).map((c) => ({ ...c, abierta: abiertaAhora(c.horario) })).filter((c) => {
     const servicios = c.servicios as Servicio[];
     const texto = [c.nombre, c.zona, c.direccion, ...servicios.map((s) => s.nombre)].join(" ").toLowerCase();
-    return (!e || c.atiende_24h) && (!busca || texto.includes(busca));
+    return (!e || c.atiende_24h) && (!a || c.abierta) && (!busca || texto.includes(busca));
   });
+
+  // Chip de filtro rápido: un enlace que prende o apaga su parámetro y conserva los demás.
+  const filtro = (texto: string, clave: "a" | "e", activo: boolean) => {
+    const p = new URLSearchParams({ ...(q && { q }), ...(e && { e }), ...(a && { a }) });
+    if (activo) p.delete(clave); else p.set(clave, "1");
+    return (
+      <Link href={`/veterinarias?${p}`} aria-current={activo ? "true" : undefined}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-semibold ${activo ? "border-primario bg-info-suave text-primario" : "border-borde bg-white"}`}>
+        {activo && <Icono n="check" className="size-4" />} {texto}
+      </Link>
+    );
+  };
 
   return (
     <>
@@ -30,16 +42,17 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
           <input name="q" defaultValue={q} placeholder="Buscar por nombre, servicio o zona" className="campo mt-0 pl-10" />
         </label>
         {e && <input type="hidden" name="e" value="1" />}
+        {a && <input type="hidden" name="a" value="1" />}
         <button className="boton">Buscar</button>
       </form>
       <div className="md:grid md:grid-cols-[16rem_1fr] md:items-start md:gap-6 xl:grid-cols-[16rem_1fr_22rem]">
         <aside className="space-y-3 md:rounded-2xl md:border md:border-borde md:bg-white md:p-4" aria-label="Filtros">
           <h2 className="hidden font-semibold md:block">Filtros</h2>
-          <Link href={`/veterinarias?${new URLSearchParams({ ...(q && { q }), ...(!e && { e: "1" }) })}`} aria-current={e ? "true" : undefined}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-semibold ${e ? "border-primario bg-info-suave text-primario" : "border-borde bg-white"}`}>
-            {e && <Icono n="check" className="size-4" />} Emergencias 24/7
-          </Link>
-          {(q || e) && <Link href="/veterinarias" className="enlace flex min-h-11 items-center text-sm">Limpiar filtros</Link>}
+          <div className="flex flex-wrap gap-2 md:flex-col md:items-start">
+            {filtro("Abierta ahora", "a", !!a)}
+            {filtro("Emergencias 24/7", "e", !!e)}
+          </div>
+          {(q || e || a) && <Link href="/veterinarias" className="enlace flex min-h-11 items-center text-sm">Limpiar filtros</Link>}
         </aside>
 
         <div className="mt-4 space-y-3 md:mt-0">
@@ -54,6 +67,7 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
               <p className="flex items-center gap-1.5 text-sm text-tenue"><Icono n="mapa" className="size-4" />{c.zona}</p>
               <p className="flex items-start gap-1.5 text-sm text-tenue"><Icono n="reloj" className="mt-0.5 size-4" />{c.horario}</p>
               <p className="flex flex-wrap items-center gap-2">
+                <EstadoHorario abierta={c.abierta} />
                 {c.atiende_24h && <span className="rounded-md bg-error-suave px-2 py-0.5 text-xs font-semibold text-error">Emergencias 24/7</span>}
                 {consulta && <span className="text-sm font-semibold">Consulta general desde {colones(consulta.desde)}*</span>}
               </p>

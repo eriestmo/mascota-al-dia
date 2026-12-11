@@ -33,14 +33,16 @@ const sj = ok(await admin.from("clinicas").select("id").eq("slug", "san-juan").s
 const carlos = await cuenta("carlos@demo.local", "Carlos Rodríguez");
 const vet = await cuenta("clinica@demo.local", "Dra. Ana Mora");
 ok(await admin.from("perfiles").update({ rol: "clinica", clinica_id: sj }).eq("id", vet));  
-ok(await admin.from("perfiles").update({ avisos_correo: false }).in("id", [carlos, vet])); // desactivar avisos por correo
+// Los correos @demo.local no existen: en remoto nadie de la demo recibe avisos. En local Carlos los tiene encendidos para la tarea T4 (apagarlos).
+ok(await admin.from("perfiles").update({ avisos_correo: false }).in("id", remoto ? [carlos, vet] : [vet]));
+ok(await admin.from("perfiles").update({ telefono: "8888-1234" }).eq("id", carlos));
 
 const creadas = ok(await admin.from("mascotas").insert([
   { dueno_id: carlos, nombre: "Rocky", especie: "perro", raza: "Labrador", sexo: "macho", castrado: true, microchip: "985112000456789", peso_kg: 28, nacimiento: "2023-02-14", clinica_id: sj },
-  { dueno_id: carlos, nombre: "Canela", especie: "perro", raza: "Zaguate", sexo: "hembra", castrado: true, peso_kg: 14, microchip: null, nacimiento: dia(-5 * 365 - 40), clinica_id: sj },
   { dueno_id: carlos, nombre: "Michi", especie: "gato", sexo: "macho", castrado: false, raza: null, microchip: null, peso_kg: null, nacimiento: dia(-2 * 365 - 10), clinica_id: sj },
 ]).select("id, codigo, nombre"));
-const [rocky, canela, michi] = ["Rocky", "Canela", "Michi"].map((n) => creadas.find((m) => m.nombre === n));
+// Canela no se crea: agregarla es la tarea T3 de la prueba de usabilidad.
+const [rocky, michi] = ["Rocky", "Michi"].map((n) => creadas.find((m) => m.nombre === n));
 
 const v = (m, nombre, aplicada, proxima, clinica = true) =>
   ({ mascota_id: m.id, nombre, aplicada: dia(aplicada), proxima_dosis: proxima === null ? null : dia(proxima), clinica_id: clinica ? sj : null, registrada_por: clinica ? vet : carlos });
@@ -49,8 +51,6 @@ ok(await admin.from("vacunas").insert([
   v(rocky, "Antirrábica", -358, 7),
   v(rocky, "Polivalente (DHPPi + L)", -245, 120),
   v(rocky, "Bordetella (tos de las perreras)", -245, 120, false),
-  v(canela, "Antirrábica", -200, 165),
-  v(canela, "Desparasitación externa (pulgas y garrapatas)", -20, 10, false),
   v(michi, "Triple felina", -337, 28),
 ]));
 

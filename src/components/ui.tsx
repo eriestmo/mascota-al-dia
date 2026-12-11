@@ -119,3 +119,11 @@ export function TarjetaVacuna({ v, accion }: { v: VacunaVista; accion?: React.Re
     </article>
   );
 }
+
+/** Abierta / Cerrada ahora, con ícono y texto (nunca solo color). null = horario no reconocido: no se muestra. */
+export function EstadoHorario({ abierta }: { abierta: boolean | null }) {
+  if (abierta === null) return null;
+  return abierta
+    ? <span className="inline-flex items-center gap-1 rounded-md bg-exito-suave px-2 py-0.5 text-xs font-semibold text-exito"><Icono n="check" className="size-3.5" />Abierta ahora</span>
+    : <span className="inline-flex items-center gap-1 rounded-md bg-fondo px-2 py-0.5 text-xs font-semibold text-tenue ring-1 ring-borde"><Icono n="reloj" className="size-3.5" />Cerrada ahora</span>;
+}

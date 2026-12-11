@@ -33,7 +33,9 @@ export async function registrarse(_: Resultado, f: FormData): Promise<Resultado>
     options: { data: { nombre }, emailRedirectTo: `${origen}/auth/confirmar` },
   });
   if (error) return { error: error.code === "user_already_exists" ? "Ya existe una cuenta con ese correo." : "No se pudo crear la cuenta. Revisá el correo e intentá de nuevo." };
+  // shortcut: si hay que confirmar el correo no hay sesión todavía y el WhatsApp y los avisos quedan con los valores por defecto; se cambian en Mi cuenta.
   if (!data.session) return { mensaje: "Te enviamos un correo para confirmar la cuenta. Abrilo y después ingresá." };
+  await supabase.from("perfiles").update({ telefono: texto(f, "telefono") || null, avisos_correo: f.get("avisos") === "on" }).eq("id", data.session.user.id);
   redirect("/");
 }
 

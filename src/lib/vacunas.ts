@@ -56,3 +56,23 @@ export function plazo(dias: number | null): string {
 
 /** ₡18 000 (espacio fino como separador de miles, uso de Costa Rica). */
 export const colones = (n: number) => `₡${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")}`;
+
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const minutos = (h: string, m: string, ap: string) => (Number(h) % 12 + (ap === "p" ? 12 : 0)) * 60 + Number(m);
+
+/**
+ * ¿Abre ahora según el horario en texto? Entiende "Abierto 24 horas" y "Lunes a sábado, 8:00 a.m. – 8:30 p.m.".
+ * null si el texto no sigue ese formato (no se muestra estado en lugar de adivinar).
+ */
+export function abiertaAhora(horario: string | null, ahora = new Date()): boolean | null {
+  const t = (horario ?? "").toLowerCase();
+  if (t.includes("24 horas")) return true;
+  const m = t.match(new RegExp(`(${DIAS.join("|")}) a (${DIAS.join("|")})\\D*(\\d{1,2}):(\\d{2})\\s*([ap])\\.?\\s*m\\.?\\s*[–-]\\s*(\\d{1,2}):(\\d{2})\\s*([ap])`));
+  if (!m) return null;
+  const p = Object.fromEntries(new Intl.DateTimeFormat("es-CR", { timeZone: "America/Costa_Rica", weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+    .formatToParts(ahora).map((x) => [x.type, x.value]));
+  const [d, desde, hasta] = [DIAS.indexOf(p.weekday), DIAS.indexOf(m[1]), DIAS.indexOf(m[2])];
+  const enDia = desde <= hasta ? d >= desde && d <= hasta : d >= desde || d <= hasta;
+  const ya = Number(p.hour) * 60 + Number(p.minute);
+  return enDia && ya >= minutos(m[3], m[4], m[5]) && ya < minutos(m[6], m[7], m[8]);
+}

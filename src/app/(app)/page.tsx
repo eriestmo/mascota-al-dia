@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { Calendario } from "@/components/calendario";
+import { CitasSolicitadas } from "@/components/citas-solicitadas";
 import { Icono, Insignia, Vacio, type NombreIcono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
 import { edad, hoyCR, plazo, sumarMeses, type EstadoVacuna } from "@/lib/vacunas";
@@ -66,7 +68,7 @@ export default async function Inicio() {
         <div className="grid gap-6 md:grid-cols-[1fr_22rem] md:items-start">
           <div className="min-w-0 space-y-6">
             {atrasada && (
-              <section aria-labelledby="t-aviso" className="hidden items-start gap-3 rounded-2xl bg-error-suave p-4 md:flex">
+              <section aria-labelledby="t-aviso" className="flex items-start gap-3 rounded-2xl bg-error-suave p-4">
                 <Icono n="alerta" className="mt-0.5 size-6 text-error" />
                 <div>
                   <h2 id="t-aviso" className="font-bold text-error">{atrasada.nombre} de {nombreDe.get(atrasada.mascota_id!)} atrasada</h2>
@@ -75,6 +77,8 @@ export default async function Inicio() {
                 </div>
               </section>
             )}
+
+            <Suspense><CitasSolicitadas /></Suspense>
 
             <section aria-labelledby="t-proximas">
               <h2 id="t-proximas" className="mb-2 text-xl font-semibold">Próximas fechas</h2>

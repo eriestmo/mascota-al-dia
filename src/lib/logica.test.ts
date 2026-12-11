@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { inicial, reducir, type Estado, type Evento } from "./registro.ts";
 import { armarCorreo } from "./correo.ts";
 import { aSlug, esAdmin, parsearServicios } from "./admin-puro.ts";
-import { colones, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
+import { abiertaAhora, colones, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
 
 const HOY = "2026-11-05";
 const correr = (s: Estado, ...evs: Evento[]) => evs.reduce(reducir, s);
@@ -84,4 +84,16 @@ test("admin: slug, servicios y lista de administradores", () => {
   assert.equal(esAdmin("nadie@x.com"), false);
   process.env.ADMIN_CORREOS = "";
   assert.equal(esAdmin("eric@ejemplo.com"), false);
+});
+
+test("abiertaAhora: horario de San Juan, 24 horas y texto libre (hora de Costa Rica, UTC-6)", () => {
+  const sj = "Lunes a sábado, 8:00 a.m. – 8:30 p.m. Fuera de horario: solo emergencias";
+  assert.equal(abiertaAhora(sj, new Date("2026-12-11T14:00:00Z")), true); // viernes 8:00
+  assert.equal(abiertaAhora(sj, new Date("2026-12-12T02:29:00Z")), true); // viernes 20:29
+  assert.equal(abiertaAhora(sj, new Date("2026-12-12T02:30:00Z")), false); // viernes 20:30
+  assert.equal(abiertaAhora(sj, new Date("2026-12-13T16:00:00Z")), false); // domingo
+  assert.equal(abiertaAhora("Lunes a viernes, 9:00 a.m. – 6:00 p.m.", new Date("2026-12-12T16:00:00Z")), false); // sábado
+  assert.equal(abiertaAhora("Abierto 24 horas"), true);
+  assert.equal(abiertaAhora("Llamar antes"), null);
+  assert.equal(abiertaAhora(null), null);
 });

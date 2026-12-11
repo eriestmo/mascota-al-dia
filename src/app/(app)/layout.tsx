@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-white focus:p-3">Saltar al contenido</a>
       <header className="sticky top-0 z-10 border-b border-borde bg-white print:hidden">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
           <Link href={perfil.rol === "clinica" ? "/clinica" : "/"} className="flex items-center gap-2 text-lg font-bold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icono.svg" alt="" className="size-8" />
@@ -20,8 +20,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </Link>
           <div className="ml-auto"><Navegacion rol={perfil.rol} variante="superior" /></div>
           {perfil.rol !== "clinica" && (
-            <Link href="/veterinarias?e=1" className="boton hidden min-h-10 bg-error px-4 hover:bg-error md:inline-flex">
-              <Icono n="telefono" className="size-4" />Emergencias 24/7
+            <Link href="/veterinarias?e=1" aria-label="Emergencias 24/7" className="boton min-h-10 shrink-0 bg-error px-3 text-sm hover:bg-error md:px-4 md:text-base">
+              <Icono n="telefono" className="size-4" /><span className="hidden sm:inline">Emergencias</span> 24/7
             </Link>
           )}
         </div>

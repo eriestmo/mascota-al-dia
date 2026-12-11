@@ -13,6 +13,8 @@ Proyecto de SC-305 Diseño de Interfaz Gráfica de Usuarios (Grupo 7), hecho a p
 - Perfil de cada mascota y su carné: atrasada, próxima, al día (con ícono y texto, no solo color).
 - Registrar una vacuna en dos pasos, con la próxima dosis sugerida y confirmación antes de guardar.
 - Directorio y ficha de veterinarias (horario, servicios, precios de referencia, llamar, WhatsApp, cómo llegar).
+- Solicitar cita desde la ficha: mascota, motivo, fecha y hora preferidas y comentario; queda guardada como "Por confirmar" y la clínica confirma por WhatsApp. Sin pagos.
+- Mi cuenta con interruptores de avisos por correo y por WhatsApp.
 - Código de 6 caracteres por mascota para compartir el historial con la clínica.
 
 **Clínicas**
@@ -34,6 +36,7 @@ npm install
 supabase start                 # base de datos local con el esquema y las clínicas
 supabase status -o env         # copiar API_URL, ANON_KEY y SERVICE_ROLE_KEY a .env.local
 npm run demo                   # cuentas de ejemplo (dueño y clínica)
+# o bien: supabase/datos_ficticios.sql (Valeria, Carlos y Marta con Rocky, Canela y Michi)
 npm run dev                    # http://localhost:3000
 ```
 

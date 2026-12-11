@@ -14,7 +14,7 @@ type Filtro = keyof typeof FILTROS;
 export default async function Vacunas({ searchParams }: { searchParams: Promise<{ m?: string; f?: string; ok?: string }> }) {
   const { supabase, perfil } = await sesion();
   const p = await searchParams;
-  const { data: mascotas, error: errorMascotas } = await supabase.from("mascotas").select("id, nombre, clinicas(nombre, telefono, whatsapp)").order("created_at");
+  const { data: mascotas, error: errorMascotas } = await supabase.from("mascotas").select("id, nombre, clinicas(nombre, slug)").order("created_at");
   if (errorMascotas) return <Aviso tipo="error">No se pudieron cargar tus mascotas. Recargá la página.</Aviso>;
   if (!mascotas?.length)
     return (
@@ -37,9 +37,8 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
   const vistas = todas.filter((v) => filtro === "todas" || (filtro === "pendientes" ? pendiente(v.estado) : !pendiente(v.estado)));
   const atrasada = todas.find((v) => v.estado === "atrasada");
   const c = m.clinicas;
-  const cita = c?.whatsapp
-    ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`Hola, quiero solicitar una cita para ${m.nombre}${atrasada ? ` (${atrasada.nombre})` : ""}.`)}`
-    : c?.telefono ? `tel:${c.telefono}` : "/veterinarias";
+  const canales = [perfil.avisos_correo && "correo", perfil.avisos_whatsapp && "WhatsApp"].filter(Boolean);
+  const cita = c ? `/veterinarias/${c.slug}/cita?m=${m.id}&motivo=Vacuna` : "/veterinarias";
 
   return (
     <>
@@ -55,7 +54,7 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
           <div>
             <h2 id="t-atrasada" className="font-bold text-error">{atrasada.nombre} atrasada</h2>
             <p className="text-sm">La dosis de {m.nombre} venció el {fechaCorta(atrasada.proxima_dosis)}. Agendá una cita para ponerla al día.</p>
-            <a href={cita} className="enlace mt-1 inline-block">Solicitar cita{c ? ` en ${c.nombre}` : ""}</a>
+            <Link href={cita} className="enlace mt-1 inline-block">Solicitar cita{c ? ` en ${c.nombre}` : ""}</Link>
           </div>
         </section>
       )}
@@ -89,10 +88,10 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
           <section aria-label="Recordatorios" className="tarjeta flex items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-fondo text-tenue"><Icono n="reloj" /></span>
             <p className="min-w-0 flex-1">
-              <span className="block font-semibold">{perfil.avisos_correo ? "Avisos activados" : "Avisos desactivados"}</span>
-              <span className="block text-sm text-tenue">{perfil.avisos_correo ? "7 días y 1 día antes · por correo" : "No te enviamos recordatorios por correo"}</span>
+              <span className="block font-semibold">{canales.length ? "Avisos activados" : "Avisos desactivados"}</span>
+              <span className="block text-sm text-tenue">{canales.length ? `7 días y 1 día antes · por ${canales.join(" y ")}` : "No te enviamos recordatorios"}</span>
             </p>
-            <Link href="/cuenta" className="enlace flex min-h-11 items-center">{perfil.avisos_correo ? "Editar" : "Activar"}</Link>
+            <Link href="/cuenta" className="enlace flex min-h-11 items-center">{canales.length ? "Editar" : "Activar"}</Link>
           </section>
           <Link href={`/vacunas/nueva?m=${m.id}`} className="boton w-full md:w-auto"><Icono n="mas" /> Registrar vacuna</Link>
         </>

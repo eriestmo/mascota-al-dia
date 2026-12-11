@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { inicial, reducir, type Estado, type Evento } from "./registro.ts";
 import { armarCorreo } from "./correo.ts";
 import { aSlug, esAdmin, parsearServicios } from "./admin-puro.ts";
-import { colones, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
+import { colones, edad, errorCita, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
 
 const HOY = "2026-11-05";
 const correr = (s: Estado, ...evs: Evento[]) => evs.reduce(reducir, s);
@@ -84,4 +84,14 @@ test("admin: slug, servicios y lista de administradores", () => {
   assert.equal(esAdmin("nadie@x.com"), false);
   process.env.ADMIN_CORREOS = "";
   assert.equal(esAdmin("eric@ejemplo.com"), false);
+});
+
+test("solicitud de cita", () => {
+  const ok = { motivo: "Vacuna", fecha: "2026-12-11", hora: "09:30", comentario: "" };
+  assert.equal(errorCita(ok, "2026-12-11"), "");
+  assert.match(errorCita({ ...ok, motivo: "Peluquería" }, "2026-12-11"), /motivo/);
+  assert.match(errorCita({ ...ok, fecha: "2026-12-10" }, "2026-12-11"), /fecha/);
+  assert.match(errorCita({ ...ok, fecha: "2026-02-30" }, "2026-01-01"), /fecha/);
+  assert.match(errorCita({ ...ok, hora: "25:00" }, "2026-12-11"), /hora/);
+  assert.match(errorCita({ ...ok, comentario: "x".repeat(501) }, "2026-12-11"), /500/);
 });

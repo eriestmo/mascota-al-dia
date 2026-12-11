@@ -56,3 +56,14 @@ export function plazo(dias: number | null): string {
 
 /** ₡18 000 (espacio fino como separador de miles, uso de Costa Rica). */
 export const colones = (n: number) => `₡${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")}`;
+
+export const MOTIVOS_CITA = ["Vacuna", "Consulta general", "Desparasitación", "Control o chequeo", "Limpieza dental", "Castración", "Otro"];
+
+/** Error de la solicitud de cita (M11), o "" si se puede guardar. */
+export function errorCita(c: { motivo: string; fecha: string; hora: string; comentario: string }, hoy: string): string {
+  if (!MOTIVOS_CITA.includes(c.motivo)) return "Elegí el motivo de la cita.";
+  if (!esFecha(c.fecha) || c.fecha < hoy) return "Elegí una fecha de hoy en adelante.";
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(c.hora)) return "Elegí una hora.";
+  if (c.comentario.length > 500) return "El comentario puede tener hasta 500 caracteres.";
+  return "";
+}

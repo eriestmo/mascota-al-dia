@@ -34,6 +34,8 @@ export async function GET(request: Request) {
 
   if (Array.isArray(data)) {
     for (const r of data) {
+      // Las cuentas de demostración (@demo.local) no existen: enviarles daña la reputación del remitente.
+      if (String(r.correo).endsWith("@demo.local")) continue;
       try {
         await enviarConBrevo(
           { email: r.correo, nombre: r.dueno },

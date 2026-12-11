@@ -23,7 +23,39 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "clinicas": {
+            "citas": {
+                  Row: {
+                    "clinica_id": string,"comentario": string | null,"created_at": string,"dueno_id": string,"estado": string,"fecha": string,"hora": string,"id": string,"mascota_id": string,"motivo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "clinica_id": string,"comentario"?: string | null,"created_at"?: string,"dueno_id"?: string,"estado"?: string,"fecha": string,"hora": string,"id"?: string,"mascota_id": string,"motivo": string
+                  }
+                  Update: {
+                    "clinica_id"?: string,"comentario"?: string | null,"created_at"?: string,"dueno_id"?: string,"estado"?: string,"fecha"?: string,"hora"?: string,"id"?: string,"mascota_id"?: string,"motivo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "citas_clinica_id_fkey"
+      columns: ["clinica_id"]
+isOneToOne: false
+      referencedRelation: "clinicas"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "citas_dueno_id_fkey"
+      columns: ["dueno_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "citas_mascota_id_fkey"
+      columns: ["mascota_id"]
+isOneToOne: false
+      referencedRelation: "mascotas"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"clinicas": {
                   Row: {
                     "atiende_24h": boolean,"created_at": string,"direccion": string | null,"horario": string | null,"id": string,"nombre": string,"servicios": NonNullable<Json>,"slug": string,"telefono": string | null,"telefono_emergencia": string | null,"whatsapp": string | null,"zona": string | null
                   }
@@ -65,14 +97,14 @@ isOneToOne: false
                   ]
                 },"perfiles": {
                   Row: {
-                    "avisos_correo": boolean,"clinica_id": string | null,"id": string,"nombre": string,"rol": string,"telefono": string | null
+                    "avisos_correo": boolean,"avisos_whatsapp": boolean,"clinica_id": string | null,"id": string,"nombre": string,"rol": string,"telefono": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avisos_correo"?: boolean,"clinica_id"?: string | null,"id": string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
+                    "avisos_correo"?: boolean,"avisos_whatsapp"?: boolean,"clinica_id"?: string | null,"id": string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
                   }
                   Update: {
-                    "avisos_correo"?: boolean,"clinica_id"?: string | null,"id"?: string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
+                    "avisos_correo"?: boolean,"avisos_whatsapp"?: boolean,"clinica_id"?: string | null,"id"?: string,"nombre"?: string,"rol"?: string,"telefono"?: string | null
                   }
                   Relationships: [
                     {

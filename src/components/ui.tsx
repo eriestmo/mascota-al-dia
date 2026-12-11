@@ -55,6 +55,23 @@ export function Aviso({ tipo, children }: { tipo: "error" | "exito"; children: R
   );
 }
 
+/** Interruptor accesible (role="switch"); la pista apagada usa borde-campo para 3:1 sobre blanco. */
+export function Interruptor({ name, titulo, detalle, defaultChecked }: { name: string; titulo: string; detalle?: string; defaultChecked?: boolean }) {
+  return (
+    <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+      <span>
+        <span className="block font-semibold">{titulo}</span>
+        {detalle && <span className="block text-sm text-tenue">{detalle}</span>}
+      </span>
+      <span className="relative inline-flex shrink-0">
+        <input name={name} type="checkbox" role="switch" defaultChecked={defaultChecked} className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
+        <span aria-hidden="true" className="h-7 w-12 rounded-full bg-borde-campo transition-colors peer-checked:bg-primario peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primario" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-1 left-1 size-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
+      </span>
+    </label>
+  );
+}
+
 export function Vacio({ icono, titulo, children }: { icono: NombreIcono; titulo: string; children: React.ReactNode }) {
   return (
     <div className="tarjeta flex flex-col items-center gap-3 py-10 text-center">

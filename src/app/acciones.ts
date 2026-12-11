@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { validar, type Datos } from "@/lib/registro";
 import { servidor, sesion } from "@/lib/supabase";
-import { esFecha, hoyCR } from "@/lib/vacunas";
+import { errorCita, esFecha, hoyCR } from "@/lib/vacunas";
 
 export type Resultado = { error?: string; mensaje?: string } | null;
 
@@ -30,7 +30,7 @@ export async function registrarse(_: Resultado, f: FormData): Promise<Resultado>
   const { data, error } = await supabase.auth.signUp({
     email: texto(f, "correo"),
     password: clave,
-    options: { data: { nombre }, emailRedirectTo: `${origen}/auth/confirmar` },
+    options: { data: { nombre, telefono: texto(f, "telefono"), avisos: f.get("avisos") === "on" }, emailRedirectTo: `${origen}/auth/confirmar` },
   });
   if (error) return { error: error.code === "user_already_exists" ? "Ya existe una cuenta con ese correo." : "No se pudo crear la cuenta. Revisá el correo e intentá de nuevo." };
   if (!data.session) return { mensaje: "Te enviamos un correo para confirmar la cuenta. Abrilo y después ingresá." };
@@ -48,7 +48,8 @@ export async function guardarPerfil(_: Resultado, f: FormData): Promise<Resultad
   const nombre = texto(f, "nombre");
   if (!nombre) return { error: "El nombre no puede quedar vacío." };
   const { error } = await supabase.from("perfiles")
-    .update({ nombre, telefono: texto(f, "telefono") || null, avisos_correo: f.get("avisos") === "on" }).eq("id", user.id);
+    .update({ nombre, telefono: texto(f, "telefono") || null, avisos_correo: f.get("avisos_correo") === "on", avisos_whatsapp: f.get("avisos_whatsapp") === "on" })
+    .eq("id", user.id);
   if (error) return { error: "No se pudieron guardar los cambios." };
   revalidatePath("/", "layout");
   return { mensaje: "Cambios guardados." };
@@ -126,4 +127,17 @@ export async function eliminarVacuna(_: Resultado, f: FormData): Promise<Resulta
   if (error || !data?.length) return { error: "No se pudo eliminar. Intentá de nuevo." };
   revalidatePath("/", "layout");
   return { mensaje: "Registro eliminado." };
+}
+
+export async function solicitarCita(_: Resultado, f: FormData): Promise<Resultado> {
+  const { supabase } = await sesion();
+  const cita = { motivo: texto(f, "motivo"), fecha: texto(f, "fecha"), hora: texto(f, "hora"), comentario: texto(f, "comentario") };
+  const error = errorCita(cita, hoyCR());
+  if (error) return { error };
+  const { error: fallo } = await supabase.from("citas").insert({
+    ...cita, comentario: cita.comentario || null, mascota_id: texto(f, "mascota_id"), clinica_id: texto(f, "clinica_id"),
+  });
+  if (fallo) return { error: "No se pudo enviar la solicitud. Intentá de nuevo." };
+  revalidatePath("/", "layout");
+  redirect(`/veterinarias/${encodeURIComponent(texto(f, "slug"))}?cita=ok`);
 }

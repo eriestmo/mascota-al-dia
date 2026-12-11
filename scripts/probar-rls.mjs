@@ -6,14 +6,16 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const admin = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
+const CLAVE_PRUEBA = "prueba-123456"; // usuarios locales que se borran al final
+
 async function usuario(nombre) {
   const email = `${nombre}-${Date.now()}@prueba.local`;
   const { data, error } = await admin.auth.admin.createUser({
-    email, password: "prueba-123456", email_confirm: true, user_metadata: { nombre },
+    email, password: CLAVE_PRUEBA, email_confirm: true, user_metadata: { nombre },
   });
   assert.ifError(error);
   const c = createClient(url, anon);
-  assert.ifError((await c.auth.signInWithPassword({ email, password: "prueba-123456" })).error);
+  assert.ifError((await c.auth.signInWithPassword({ email, password: CLAVE_PRUEBA })).error);
   return { c, id: data.user.id };
 }
 
@@ -125,6 +127,18 @@ assert.ifError((await carlos.c.from("perfiles").update({ avisos_correo: false })
 assert.equal((await deRocky()).length, 0);
 assert.ok((await carlos.c.from("recordatorios_enviados").select()).data.length === 0);
 
+// Citas: el dueño pide para su mascota; otro dueño no ve ni pide por él; la clínica ve solo las suyas y no el dueño confirma.
+const cita = { mascota_id: rocky.id, clinica_id: sj, motivo: "Vacuna", fecha: fecha(1), hora: "10:30" };
+assert.ifError((await carlos.c.from("citas").insert(cita)).error);
+assert.ok((await carlos.c.from("citas").insert({ ...cita, fecha: fecha(-1) })).error);
+assert.ok((await carlos.c.from("citas").insert({ ...cita, estado: "confirmada" })).error);
+assert.ok((await marta.c.from("citas").insert(cita)).error);
+assert.equal((await marta.c.from("citas").select()).data.length, 0);
+assert.equal((await vetSJ.c.from("citas").select().eq("mascota_id", rocky.id)).data.length, 1);
+assert.equal((await vetPat.c.from("citas").select()).data.length, 0);
+assert.equal((await carlos.c.from("citas").update({ estado: "confirmada" }).eq("mascota_id", rocky.id).select()).data?.length ?? 0, 0);
+assert.equal((await vetSJ.c.from("citas").update({ estado: "confirmada" }).eq("mascota_id", rocky.id).select()).data.length, 1);
+
 // Sin sesión: directorio de clínicas sí, datos privados no.
 const anonimo = createClient(url, anon);
 const anonClinicas = await anonimo.from("clinicas").select();
@@ -133,6 +147,7 @@ assert.equal(anonClinicas.data.length, adminClinicasCnt);
 assert.ok(adminClinicasCnt >= 1);
 assert.equal((await anonimo.from("mascotas").select()).data.length, 0);
 assert.equal((await anonimo.from("vacunas").select()).data.length, 0);
+assert.equal((await anonimo.from("citas").select()).data?.length ?? 0, 0);
 
 // Borrar al veterinario no borra el historial: la vacuna queda con registrada_por en null.
 assert.ifError((await admin.auth.admin.deleteUser(vetSJ.id)).error);

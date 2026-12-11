@@ -15,15 +15,14 @@ export function FormularioPerfil({ nombre, telefono, correo, avisos }: { nombre:
       <label className="etiqueta">Nombre
         <input name="nombre" required maxLength={80} defaultValue={nombre} autoComplete="name" className="campo" />
       </label>
-      <label className="etiqueta">WhatsApp <span className="font-normal text-tenue">(opcional)</span>
+      <label className="etiqueta">Teléfono (WhatsApp) <span className="font-normal text-tenue">(opcional)</span>
         <input name="telefono" type="tel" defaultValue={telefono} autoComplete="tel" className="campo" />
       </label>
       {avisos !== null && (
         <fieldset className="space-y-2 border-t border-borde pt-4">
-          <legend className="font-semibold">Avisos de vacunas y citas</legend>
-          <p className="text-sm text-tenue">Te avisamos 7 días y 1 día antes de cada próxima dosis.</p>
-          <Interruptor name="avisos_correo" titulo="Por correo" detalle={correo} defaultChecked={avisos.correo} />
-          <Interruptor name="avisos_whatsapp" titulo="Por WhatsApp" detalle={telefono || "Agregá tu WhatsApp arriba"} defaultChecked={avisos.whatsapp} />
+          <legend className="font-semibold">Notificaciones</legend>
+          <Interruptor name="avisos_whatsapp" titulo="Avisos por WhatsApp" detalle={telefono ? `7 días y 1 día antes de cada fecha · ${telefono}` : "Agregá tu teléfono arriba"} defaultChecked={avisos.whatsapp} />
+          <Interruptor name="avisos_correo" titulo="Avisos por correo" detalle={`7 días y 1 día antes de cada fecha · ${correo}`} defaultChecked={avisos.correo} />
         </fieldset>
       )}
       {estado?.error && <Aviso tipo="error">{estado.error}</Aviso>}

@@ -43,7 +43,7 @@ export function FormularioCita({ clinica, mascotas, hoy, mascotaInicial, motivoI
       </div>
       {clinica.horario && <p className="text-sm text-tenue">Horario: {clinica.horario}</p>}
       <label className="etiqueta">Comentario <span className="font-normal text-tenue">(opcional)</span>
-        <textarea name="comentario" rows={3} maxLength={500} className="campo" />
+        <textarea name="comentario" rows={3} maxLength={500} placeholder="Ej. también necesita desparasitación" className="campo" />
       </label>
       <p className="text-sm text-tenue">La clínica te confirma la hora por WhatsApp. No se cobra nada por solicitarla.</p>
       {estado?.error && <Aviso tipo="error">{estado.error}</Aviso>}

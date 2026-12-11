@@ -128,7 +128,7 @@ assert.equal((await deRocky()).length, 0);
 assert.ok((await carlos.c.from("recordatorios_enviados").select()).data.length === 0);
 
 // Citas: el dueño pide para su mascota; otro dueño no ve ni pide por él; la clínica ve solo las suyas y no el dueño confirma.
-const cita = { mascota_id: rocky.id, clinica_id: sj, motivo: "Vacuna", fecha: fecha(1), hora: "10:30" };
+const cita = { mascota_id: rocky.id, clinica_id: sj, motivo: "Vacunación", fecha: fecha(1), hora: "10:30" };
 assert.ifError((await carlos.c.from("citas").insert(cita)).error);
 assert.ok((await carlos.c.from("citas").insert({ ...cita, fecha: fecha(-1) })).error);
 assert.ok((await carlos.c.from("citas").insert({ ...cita, estado: "confirmada" })).error);

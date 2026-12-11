@@ -25,10 +25,10 @@ export function Formulario({ crear }: { crear: boolean }) {
       </label>
       {crear && (
         <>
-          <label className="etiqueta">WhatsApp <span className="font-normal text-tenue">(opcional)</span>
+          <label className="etiqueta">Teléfono (WhatsApp) <span className="font-normal text-tenue">(opcional)</span>
             <input name="telefono" type="tel" inputMode="tel" maxLength={20} autoComplete="tel" placeholder="8888 8888" className="campo" />
           </label>
-          <Interruptor name="avisos" titulo="Recordatorios de vacunas" detalle="Por correo y WhatsApp. Podés apagarlos en Mi cuenta." defaultChecked />
+          <Interruptor name="avisos" titulo="Recordatorios de vacunas" detalle="Por WhatsApp y correo. Podés cambiarlo luego en Mi cuenta." defaultChecked />
         </>
       )}
       {estado?.error && <Aviso tipo="error">{estado.error}</Aviso>}

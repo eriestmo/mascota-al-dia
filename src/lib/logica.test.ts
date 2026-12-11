@@ -87,7 +87,7 @@ test("admin: slug, servicios y lista de administradores", () => {
 });
 
 test("solicitud de cita", () => {
-  const ok = { motivo: "Vacuna", fecha: "2026-12-11", hora: "09:30", comentario: "" };
+  const ok = { motivo: "Vacunación", fecha: "2026-12-11", hora: "09:30", comentario: "" };
   assert.equal(errorCita(ok, "2026-12-11"), "");
   assert.match(errorCita({ ...ok, motivo: "Peluquería" }, "2026-12-11"), /motivo/);
   assert.match(errorCita({ ...ok, fecha: "2026-12-10" }, "2026-12-11"), /fecha/);

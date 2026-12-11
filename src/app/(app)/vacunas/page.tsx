@@ -38,7 +38,7 @@ export default async function Vacunas({ searchParams }: { searchParams: Promise<
   const atrasada = todas.find((v) => v.estado === "atrasada");
   const c = m.clinicas;
   const canales = [perfil.avisos_correo && "correo", perfil.avisos_whatsapp && "WhatsApp"].filter(Boolean);
-  const cita = c ? `/veterinarias/${c.slug}/cita?m=${m.id}&motivo=Vacuna` : "/veterinarias";
+  const cita = c ? `/veterinarias/${c.slug}/cita?m=${m.id}&motivo=Vacunación` : "/veterinarias";
 
   return (
     <>

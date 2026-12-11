@@ -57,7 +57,7 @@ export function plazo(dias: number | null): string {
 /** ₡18 000 (espacio fino como separador de miles, uso de Costa Rica). */
 export const colones = (n: number) => `₡${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")}`;
 
-export const MOTIVOS_CITA = ["Vacuna", "Consulta general", "Desparasitación", "Control o chequeo", "Limpieza dental", "Castración", "Otro"];
+export const MOTIVOS_CITA = ["Vacunación", "Consulta general", "Desparasitación", "Control o chequeo", "Limpieza dental", "Castración", "Otro"];
 
 /** Error de la solicitud de cita (M11), o "" si se puede guardar. */
 export function errorCita(c: { motivo: string; fecha: string; hora: string; comentario: string }, hoy: string): string {

@@ -13,7 +13,7 @@ Proyecto de SC-305 Diseño de Interfaz Gráfica de Usuarios (Grupo 7), hecho a p
 - Perfil de cada mascota y su carné: atrasada, próxima, al día (con ícono y texto, no solo color).
 - Registrar una vacuna en dos pasos, con la próxima dosis sugerida y confirmación antes de guardar.
 - Directorio y ficha de veterinarias (horario, servicios, llamar, WhatsApp, cómo llegar).
-- Código de 6 caracteres por mascota para compartir el historial con la clínica.
+- Código de 8 caracteres por mascota para compartir el historial con la clínica.
 
 **Clínicas**
 - Buscan la mascota con el código que les dicta el dueño, ven su historial y registran vacunas.

@@ -8,7 +8,7 @@ Proyecto SC-305 Diseño de Interfaz Gráfica de Usuarios, Grupo 7. Todos los dat
 Mascota al Día le ayuda a llevar las vacunas de sus perros y gatos: le muestra qué le toca a cada mascota y cuándo, le avisa lo atrasado, le deja registrar vacunas, buscar veterinarias y pedir cita.
 
 - Funciona en el celular (diseño de 390 px) y en la computadora (1440 px), con las mismas pantallas reacomodadas.
-- Cada estado se muestra con **ícono y texto**, nunca solo con color: Atrasada, Próxima, Al día, Abierta ahora, Cerrada ahora, Por confirmar.
+- Cada estado se muestra con **ícono y texto**, nunca solo con color: Atrasada, Próxima, Al día, Abierto · cierra, Cerrado · abre, Por confirmar.
 
 ## 2. Cómo se mueve por la app
 
@@ -40,9 +40,9 @@ Si el correo o la contraseña no coinciden, aparece el mensaje "Correo o contras
 Abajo está el enlace **Conocé el piloto gratis**, que lleva a la página para clínicas veterinarias (sección 10).
 
 ### M9 Crear cuenta
-1. En la pantalla de ingreso, toque **Creá tu cuenta**.
+1. En la pantalla de ingreso, toque **Crear cuenta**.
 2. Complete **Tu nombre**, **Correo**, **WhatsApp** (opcional, ej. 8888-1234) y **Contraseña** (mínimo 8 caracteres).
-3. El interruptor **Recordatorios de vacunas** viene encendido. Puede apagarlo ahora o después en Mi cuenta.
+3. El interruptor **Recibir recordatorios** viene encendido. Puede apagarlo ahora o después en Mi cuenta.
 4. Toque **Crear cuenta**. Si la cuenta no necesita confirmación, entra directo a Inicio.
 5. Si se pide confirmar el correo, aparece "Te enviamos un correo para confirmar la cuenta". Abra el enlace del correo; si el enlace ya venció o se usó, la app se lo indica y puede ingresar con su correo y contraseña.
 
@@ -56,7 +56,7 @@ Es el resumen del día:
 - **Citas solicitadas**: las citas que pidió, en estado "Por confirmar", con los botones **Enviar por WhatsApp** y **Quitar**.
 - **Próximas fechas**: hasta 6 vacunas pendientes ordenadas por fecha, primero las atrasadas y luego las de los próximos 30 días. Si no hay ninguna, dice "Todo al día".
 - **Mis mascotas**: una tarjeta por mascota. Tóquela para ver su perfil.
-- **Accesos rápidos**: Registrar vacuna, Buscar veterinaria, Agregar mascota, Compartir historial.
+- **Accesos rápidos**: Registrar vacuna, Buscar veterinaria, Solicitar cita, Compartir historial.
 - En la computadora se ve además un **calendario del mes** con las fechas marcadas.
 - Si todavía no tiene mascotas, Inicio le muestra el botón **Agregar mascota**.
 
@@ -78,7 +78,7 @@ Es el resumen del día:
 4. Complete los opcionales: raza, fecha de nacimiento, peso, microchip.
 5. Si está castrada o esterilizada, encienda el interruptor.
 6. Elija la **Veterinaria de confianza** (opcional).
-7. Toque **Guardar**. Verá el perfil de la mascota nueva.
+7. Toque **Guardar mascota**. Verá el perfil de la mascota nueva.
 
 ## 6. Vacunas
 
@@ -97,7 +97,7 @@ Es el resumen del día:
 ### M4 Registrar vacuna y M5 Confirmación
 1. Toque **Registrar vacuna** en Inicio, o en la alerta.
 2. Elija la **Mascota**.
-3. En **Vacuna o tratamiento**, elija de la lista o escríbala; la lista cambia según si es perro o gato.
+3. En **Vacuna**, elija de la lista o escríbala; la lista cambia según si es perro o gato.
 4. Ponga la **Fecha de aplicación** (no puede ser futura). Si la vacuna está en la lista, la app **sugiere sola la próxima dosis**; puede cambiarla o dejarla vacía.
 5. **Número de lote** es opcional.
 6. Toque **Continuar**. Se abre la confirmación (M5) con el resumen.
@@ -110,7 +110,7 @@ Si sale con la **X** antes de guardar, no se guarda nada. Si falta un dato o una
 ### M6 Buscar veterinarias
 - Escriba en el buscador un nombre, un servicio o una zona, y toque **Buscar**.
 - Filtros rápidos (tóquelos para activarlos o quitarlos):
-  - **Abierta ahora**: solo las que están abiertas en este momento, con la hora de Costa Rica.
+  - **Abierto ahora**: solo las que están abiertas en este momento, con la hora de Costa Rica.
   - **Emergencias 24/7**: solo las que atienden emergencias.
 - Cada tarjeta muestra la zona, el horario, si está Abierta o Cerrada ahora, y si atiende emergencias. Tiene los botones **Llamar** y **Ver ficha**.
 - Si el horario no sigue el formato de la app, no se muestra Abierta ni Cerrada.
@@ -139,8 +139,8 @@ Ejemplo con la Clínica Veterinaria San Juan:
 
 - Edite su **Nombre** y su **WhatsApp**.
 - En **Avisos de vacunas** hay dos interruptores:
-  - **Recordatorios por correo**: le escribimos 7 días y 1 día antes de cada próxima dosis.
-  - **Recordatorios por WhatsApp**: llegan al número de arriba.
+  - **Avisos por correo**: le escribimos 7 días y 1 día antes de cada próxima dosis.
+  - **Avisos por WhatsApp**: llegan al número de arriba.
 - El correo se muestra pero no se puede cambiar desde la app.
 - Los cambios de nombre, WhatsApp y recordatorios por correo se guardan al tocar **Guardar cambios**. Aparece "Cambios guardados."
 - El interruptor de WhatsApp se aplica al instante, sin tocar Guardar.

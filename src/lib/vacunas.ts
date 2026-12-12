@@ -59,11 +59,12 @@ const minutos = (h: string, m: string, ap: string) => (Number(h) % 12 + (ap === 
 
 /**
  * ¿Abre ahora según el horario en texto? Entiende "Abierto 24 horas" y "Lunes a sábado, 8:00 a.m. – 8:30 p.m.".
+ * Devuelve el estado y el texto del Figma ("Abierto · cierra 8:30 p.m.", "Cerrado · abre 8:00 a.m.").
  * null si el texto no sigue ese formato (no se muestra estado en lugar de adivinar).
  */
-export function abiertaAhora(horario: string | null, ahora = new Date()): boolean | null {
+export function estadoHorario(horario: string | null, ahora = new Date()): { abierta: boolean; texto: string } | null {
   const t = (horario ?? "").toLowerCase();
-  if (t.includes("24 horas")) return true;
+  if (t.includes("24 horas")) return { abierta: true, texto: "Abierto 24 horas" };
   const m = t.match(new RegExp(`(${DIAS.join("|")}) a (${DIAS.join("|")})\\D*(\\d{1,2}):(\\d{2})\\s*([ap])\\.?\\s*m\\.?\\s*[–-]\\s*(\\d{1,2}):(\\d{2})\\s*([ap])`));
   if (!m) return null;
   const p = Object.fromEntries(new Intl.DateTimeFormat("es-CR", { timeZone: "America/Costa_Rica", weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23" })
@@ -71,5 +72,9 @@ export function abiertaAhora(horario: string | null, ahora = new Date()): boolea
   const [d, desde, hasta] = [DIAS.indexOf(p.weekday), DIAS.indexOf(m[1]), DIAS.indexOf(m[2])];
   const enDia = desde <= hasta ? d >= desde && d <= hasta : d >= desde || d <= hasta;
   const ya = Number(p.hour) * 60 + Number(p.minute);
-  return enDia && ya >= minutos(m[3], m[4], m[5]) && ya < minutos(m[6], m[7], m[8]);
+  const abierta = enDia && ya >= minutos(m[3], m[4], m[5]) && ya < minutos(m[6], m[7], m[8]);
+  return abierta
+    ? { abierta, texto: `Abierto · cierra ${m[6]}:${m[7]} ${m[8]}.m.` }
+    : { abierta, texto: `Cerrado · abre ${m[3]}:${m[4]} ${m[5]}.m.` };
 }
+export const abiertaAhora = (horario: string | null, ahora = new Date()) => estadoHorario(horario, ahora)?.abierta ?? null;

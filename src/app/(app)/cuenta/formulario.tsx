@@ -34,14 +34,14 @@ export function FormularioPerfil({ nombre, telefono, correo, avisos }: { nombre:
       <label className="etiqueta">Nombre
         <input name="nombre" required maxLength={80} defaultValue={nombre} autoComplete="name" className="campo" />
       </label>
-      <label className="etiqueta">WhatsApp <span className="font-normal text-tenue">(opcional)</span>
+      <label className="etiqueta">Teléfono (WhatsApp) <span className="font-normal text-tenue">(opcional)</span>
         <input name="telefono" type="tel" defaultValue={telefono} autoComplete="tel" className="campo" />
       </label>
       {avisos !== null && (
         <fieldset className="divide-y divide-borde border-t border-borde pt-2">
-          <legend className="font-semibold">Avisos de vacunas</legend>
-          <Fila name="avisos" defaultChecked={avisos} titulo="Recordatorios por correo" ayuda="7 días y 1 día antes de cada próxima dosis." />
-          <Fila checked={whatsapp} onChange={(e) => cambiarWa(e.target.checked)} titulo="Recordatorios por WhatsApp" ayuda="Al número de WhatsApp de arriba." />
+          <legend className="font-semibold">Notificaciones</legend>
+          <Fila checked={whatsapp} onChange={(e) => cambiarWa(e.target.checked)} titulo="Avisos por WhatsApp" ayuda="7 días y 1 día antes de cada fecha." />
+          <Fila name="avisos" defaultChecked={avisos} titulo="Avisos por correo" ayuda="7 días y 1 día antes de cada próxima dosis." />
         </fieldset>
       )}
       {estado?.error && <Aviso tipo="error">{estado.error}</Aviso>}

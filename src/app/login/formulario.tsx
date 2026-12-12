@@ -10,17 +10,18 @@ export function Formulario({ crear }: { crear: boolean }) {
   const [estado, accion, enviando] = useActionState<Resultado, FormData>(crear ? registrarse : ingresar, null);
   return (
     <form onSubmit={enviarSinVaciar(accion)} className="tarjeta space-y-4">
-      <h2 className="text-xl font-semibold">{crear ? "Crear cuenta" : "Iniciar sesión"}</h2>
+      <h2 className="text-2xl font-semibold">{crear ? "Crear cuenta" : "¡Hola de nuevo!"}</h2>
+      {!crear && <p className="text-sm text-tenue">Ingresá para ver las vacunas y próximas fechas de tus mascotas.</p>}
       {crear && (
-        <label className="etiqueta">Tu nombre
+        <label className="etiqueta">Nombre completo
           <input name="nombre" required maxLength={80} autoComplete="name" className="campo" />
         </label>
       )}
-      <label className="etiqueta">Correo
+      <label className="etiqueta">Correo electrónico
         <input name="correo" type="email" required autoComplete="email" className="campo" />
       </label>
       {crear && (
-        <label className="etiqueta">WhatsApp <span className="font-normal text-tenue">(opcional)</span>
+        <label className="etiqueta">Teléfono (WhatsApp) <span className="font-normal text-tenue">(opcional)</span>
           <input name="telefono" type="tel" inputMode="tel" maxLength={20} autoComplete="tel" placeholder="8888-1234" className="campo" />
           <span className="mt-1 block text-sm font-normal text-tenue">Por ahí te avisamos de las próximas vacunas.</span>
         </label>
@@ -32,8 +33,8 @@ export function Formulario({ crear }: { crear: boolean }) {
       {crear && (
         <label className="flex min-h-11 items-center justify-between gap-4">
           <span>
-            <span className="block font-semibold">Recordatorios de vacunas</span>
-            <span className="block text-sm text-tenue">Podés apagarlos cuando quieras en Mi cuenta.</span>
+            <span className="block font-semibold">Recibir recordatorios</span>
+            <span className="block text-sm text-tenue">Te avisamos 7 días antes. Podés apagarlos en Mi cuenta.</span>
           </span>
           <input name="avisos" type="checkbox" role="switch" defaultChecked className="interruptor" />
         </label>
@@ -42,7 +43,7 @@ export function Formulario({ crear }: { crear: boolean }) {
       {estado?.mensaje && <Aviso tipo="exito">{estado.mensaje}</Aviso>}
       <button className="boton w-full" disabled={enviando}>{enviando ? "Un momento…" : crear ? "Crear cuenta" : "Ingresar"}</button>
       <p className="text-center text-sm">
-        {crear ? <>¿Ya tenés cuenta? <Link href="/login" className="enlace">Ingresá</Link></> : <>¿Primera vez? <Link href="/login?modo=crear" className="enlace">Creá tu cuenta</Link></>}
+        {crear ? <Link href="/login" className="enlace">Ya tengo cuenta</Link> : <>¿Todavía no tenés cuenta? <Link href="/login?modo=crear" className="enlace">Crear cuenta</Link></>}
       </p>
     </form>
   );

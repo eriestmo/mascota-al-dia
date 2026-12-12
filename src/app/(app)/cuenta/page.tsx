@@ -14,7 +14,7 @@ export default async function Cuenta() {
       <h1 className="text-2xl font-bold">Mi cuenta</h1>
       <FormularioPerfil nombre={perfil.nombre} telefono={perfil.telefono ?? ""} correo={user.email ?? ""} avisos={perfil.rol === "clinica" ? null : perfil.avisos_correo} />
       {esAdmin(user.email) && <Link href="/admin" className="boton-2 w-full">Administración de clínicas</Link>}
-      <form action={salir}><button className="boton-2 w-full">Cerrar sesión</button></form>
+      <form action={salir}><button className="boton w-full">Cerrar sesión</button></form>
     </div>
   );
 }

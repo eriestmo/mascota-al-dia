@@ -67,16 +67,22 @@ export function Vacio({ icono, titulo, children }: { icono: NombreIcono; titulo:
 
 type MascotaChip = { id: string; nombre: string };
 
+// Avatar con la inicial, en el color de cada mascota del Figma (azul, ámbar, verde, en orden).
+const COLORES_AVATAR = ["bg-info-suave text-primario", "bg-aviso-suave text-aviso", "bg-exito-suave text-exito"];
+export function Avatar({ nombre, i, className = "size-12 text-xl" }: { nombre: string; i: number; className?: string }) {
+  return <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-full font-bold ${COLORES_AVATAR[i % 3]} ${className}`}>{nombre.charAt(0).toUpperCase()}</span>;
+}
+
 /** Selector siempre visible para no confundir mascotas (M2 y M3). */
 export function SelectorMascota({ mascotas, activa, base, vertical }: { mascotas: MascotaChip[]; activa: string; base: string; vertical?: boolean }) {
   // En escritorio puede ser la lista lateral del Figma (D2) en vez de chips.
   const v = vertical ? " md:w-full md:justify-start md:rounded-xl" : "";
   return (
     <nav aria-label="Elegir mascota" className={`-mx-4 flex gap-2 overflow-x-auto px-4 pb-1${vertical ? " md:mx-0 md:flex-col md:overflow-visible md:px-0 md:pb-0" : ""}`}>
-      {mascotas.map((m) => (
+      {mascotas.map((m, i) => (
         <Link key={m.id} href={`${base}?m=${m.id}`} aria-current={m.id === activa ? "true" : undefined}
-          className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 font-semibold ${m.id === activa ? "border-carbon bg-carbon text-white" : "border-borde bg-white"}${v}`}>
-          <Icono n="huella" className="size-4" />
+          className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 font-semibold ${m.id === activa ? "border-primario bg-primario text-white" : "border-borde bg-white"}${v}`}>
+          <Avatar nombre={m.nombre} i={i} className="-ml-2 size-7 text-xs" />
           {m.nombre}
         </Link>
       ))}
@@ -120,10 +126,10 @@ export function TarjetaVacuna({ v, accion }: { v: VacunaVista; accion?: React.Re
   );
 }
 
-/** Abierta / Cerrada ahora, con ícono y texto (nunca solo color). null = horario no reconocido: no se muestra. */
-export function EstadoHorario({ abierta }: { abierta: boolean | null }) {
-  if (abierta === null) return null;
-  return abierta
-    ? <span className="inline-flex items-center gap-1 rounded-md bg-exito-suave px-2 py-0.5 text-xs font-semibold text-exito"><Icono n="check" className="size-3.5" />Abierta ahora</span>
-    : <span className="inline-flex items-center gap-1 rounded-md bg-fondo px-2 py-0.5 text-xs font-semibold text-tenue ring-1 ring-borde"><Icono n="reloj" className="size-3.5" />Cerrada ahora</span>;
+/** Abierto / Cerrado con ícono y texto (nunca solo color). null = horario no reconocido: no se muestra. */
+export function EstadoHorario({ estado }: { estado: { abierta: boolean; texto: string } | null }) {
+  if (!estado) return null;
+  return estado.abierta
+    ? <span className="inline-flex items-center gap-1 rounded-full bg-exito-suave px-2.5 py-0.5 text-xs font-semibold text-exito"><Icono n="check" className="size-3.5" />{estado.texto}</span>
+    : <span className="inline-flex items-center gap-1 rounded-full bg-fondo px-2.5 py-0.5 text-xs font-semibold text-tenue ring-1 ring-borde"><Icono n="reloj" className="size-3.5" />{estado.texto}</span>;
 }

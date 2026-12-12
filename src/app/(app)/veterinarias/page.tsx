@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EstadoHorario, Icono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
-import { abiertaAhora } from "@/lib/vacunas";
+import { estadoHorario } from "@/lib/vacunas";
 import { Mapa } from "@/components/mapa";
 
 export const metadata: Metadata = { title: "Veterinarias" };
@@ -14,10 +14,10 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
   const { q = "", e, a } = await searchParams;
   const { data, error } = await supabase.from("clinicas").select("*").order("nombre");
   const busca = q.trim().toLowerCase();
-  const clinicas = (data ?? []).map((c) => ({ ...c, abierta: abiertaAhora(c.horario) })).filter((c) => {
+  const clinicas = (data ?? []).map((c) => ({ ...c, horarioHoy: estadoHorario(c.horario) })).filter((c) => {
     const servicios = c.servicios as Servicio[];
     const texto = [c.nombre, c.zona, c.direccion, ...servicios.map((s) => s.nombre)].join(" ").toLowerCase();
-    return (!e || c.atiende_24h) && (!a || c.abierta) && (!busca || texto.includes(busca));
+    return (!e || c.atiende_24h) && (!a || c.horarioHoy?.abierta) && (!busca || texto.includes(busca));
   });
 
   // Chip de filtro rápido: un enlace que prende o apaga su parámetro y conserva los demás.
@@ -49,7 +49,7 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
         <aside className="space-y-3 md:rounded-2xl md:border md:border-borde md:bg-white md:p-4" aria-label="Filtros">
           <h2 className="hidden font-semibold md:block">Filtros</h2>
           <div className="flex flex-wrap gap-2 md:flex-col md:items-start">
-            {filtro("Abierta ahora", "a", !!a)}
+            {filtro("Abierto ahora", "a", !!a)}
             {filtro("Emergencias 24/7", "e", !!e)}
           </div>
           {(q || e || a) && <Link href="/veterinarias" className="enlace flex min-h-11 items-center text-sm">Limpiar filtros</Link>}
@@ -57,7 +57,7 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
 
         <div className="mt-4 space-y-3 md:mt-0">
           {error && <p role="alert" className="tarjeta text-error">No se pudo cargar el directorio. Recargá la página.</p>}
-          <p className="text-sm text-tenue" role="status">{clinicas.length === 1 ? "1 resultado" : `${clinicas.length} resultados`}</p>
+          <p className="text-sm text-tenue" role="status">{clinicas.length === 1 ? "1 resultado" : `${clinicas.length} resultados`} cerca de Tres Ríos</p>
       <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-1">
         {clinicas.map((c) => {
           return (
@@ -66,7 +66,7 @@ export default async function Veterinarias({ searchParams }: { searchParams: Pro
               <p className="flex items-center gap-1.5 text-sm text-tenue"><Icono n="mapa" className="size-4" />{c.zona}</p>
               <p className="flex items-start gap-1.5 text-sm text-tenue"><Icono n="reloj" className="mt-0.5 size-4" />{c.horario}</p>
               <p className="flex flex-wrap items-center gap-2">
-                <EstadoHorario abierta={c.abierta} />
+                <EstadoHorario estado={c.horarioHoy} />
                 {c.atiende_24h && <span className="rounded-md bg-error-suave px-2 py-0.5 text-xs font-semibold text-error">Emergencias 24/7</span>}
               </p>
               <div className="mt-auto grid grid-cols-2 gap-2 pt-2">

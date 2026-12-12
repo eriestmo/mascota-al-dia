@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { inicial, reducir, type Estado, type Evento } from "./registro.ts";
 import { armarCorreo } from "./correo.ts";
 import { aSlug, esAdmin, parsearServicios } from "./admin-puro.ts";
-import { abiertaAhora, edad, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
+import { abiertaAhora, edad, estadoHorario, plazo, sugerirProxima, sumarMeses, vacunasPara } from "./vacunas.ts";
 
 const HOY = "2026-11-05";
 const correr = (s: Estado, ...evs: Evento[]) => evs.reduce(reducir, s);
@@ -92,4 +92,6 @@ test("abiertaAhora: horario de San Juan, 24 horas y texto libre (hora de Costa R
   assert.equal(abiertaAhora("Abierto 24 horas"), true);
   assert.equal(abiertaAhora("Llamar antes"), null);
   assert.equal(abiertaAhora(null), null);
+  assert.equal(estadoHorario(sj, new Date("2026-12-11T14:00:00Z"))?.texto, "Abierto · cierra 8:30 p.m.");
+  assert.equal(estadoHorario(sj, new Date("2026-12-13T16:00:00Z"))?.texto, "Cerrado · abre 8:00 a.m.");
 });

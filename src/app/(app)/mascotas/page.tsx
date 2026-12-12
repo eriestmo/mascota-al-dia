@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Eliminar } from "@/components/eliminar";
-import { Aviso, Icono, Insignia, SelectorMascota, Vacio } from "@/components/ui";
+import { Aviso, Icono, Insignia, SelectorMascota, Vacio, Avatar } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
 import { edad, fechaCorta, type EstadoVacuna } from "@/lib/vacunas";
 
@@ -42,7 +42,7 @@ export default async function Mascotas({ searchParams }: { searchParams: Promise
       <div className="grid gap-4 md:grid-cols-2">
         <section className="tarjeta" aria-label={`Datos de ${m.nombre}`}>
           <div className="flex items-start gap-4">
-            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-info-suave text-primario"><Icono n="huella" className="size-8" /></span>
+            <Avatar nombre={m.nombre} i={mascotas.indexOf(m)} className="size-16 text-3xl" />
             <div className="min-w-0 flex-1">
               <h2 className="text-2xl font-bold">{m.nombre}</h2>
               <p className="text-tenue first-letter:uppercase">{[m.especie, m.raza, m.sexo].filter(Boolean).join(" · ")}</p>

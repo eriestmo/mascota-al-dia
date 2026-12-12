@@ -47,7 +47,7 @@ export function FormularioMascota({ mascota: m, clinicas, hoy }: { mascota: Tabl
         <input name="microchip" inputMode="numeric" defaultValue={m?.microchip ?? ""} className="campo" />
       </label>
       <label className="flex min-h-11 items-center justify-between gap-3 font-semibold">
-        Está castrado o esterilizada
+        Castrado o esterilizada
         <input name="castrado" type="checkbox" role="switch" defaultChecked={m?.castrado} className="interruptor" />
       </label>
       <label className="etiqueta">Veterinaria de confianza <span className="font-normal text-tenue">(opcional)</span>
@@ -57,7 +57,7 @@ export function FormularioMascota({ mascota: m, clinicas, hoy }: { mascota: Tabl
         </select>
       </label>
       {estado?.error && <Aviso tipo="error">{estado.error}</Aviso>}
-      <button className="boton w-full" disabled={enviando}>{enviando ? "Guardando…" : "Guardar"}</button>
+      <button className="boton w-full" disabled={enviando}>{enviando ? "Guardando…" : "Guardar mascota"}</button>
       <Link href="/mascotas" className="flex min-h-11 items-center justify-center font-semibold text-tenue">Cancelar</Link>
     </form>
   );

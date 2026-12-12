@@ -59,7 +59,7 @@ export function Asistente({ mascotas, mascotaInicial, hoy, cancelar, codigo }: {
         {s.paso === "guardando"
           ? <span className="size-11" aria-hidden="true" />
           : <Link href={cancelar} aria-label="Cancelar y salir" className="grid size-11 place-items-center rounded-full hover:bg-white"><Icono n="cerrar" /></Link>}
-        <h1 ref={titulo} tabIndex={-1} className="flex-1 text-2xl font-bold outline-none">{paso === 1 ? "Registrar vacuna" : "Revisá los datos"}</h1>
+        <h1 ref={titulo} tabIndex={-1} className="flex-1 text-xl font-semibold outline-none">{paso === 1 ? "Registrar vacuna" : "Revisá los datos antes de guardar"}</h1>
         <span className="text-sm font-semibold text-tenue">Paso {paso} de 2</span>
       </div>
       <div className="flex gap-1.5" aria-hidden="true">
@@ -78,11 +78,12 @@ export function Asistente({ mascotas, mascotaInicial, hoy, cancelar, codigo }: {
             {error("mascotaId")}
           </div>
           <div>
-            <label htmlFor={`${id}-nombre`} className="etiqueta">Vacuna o tratamiento</label>
+            <label htmlFor={`${id}-nombre`} className="etiqueta">Vacuna</label>
             <input {...campo("nombre")} maxLength={80} list={`${id}-catalogo`} autoComplete="off" placeholder="Elegí de la lista o escribila" />
             <datalist id={`${id}-catalogo`}>
               {vacunasPara((mascota?.especie ?? "otro") as Especie).map((v) => <option key={v.nombre} value={v.nombre} />)}
             </datalist>
+            <p className="mt-1 text-sm text-tenue">Sugerencias para {mascota?.especie === "gato" ? "gatos" : mascota?.especie === "perro" ? "perros" : "tu mascota"}: {vacunasPara((mascota?.especie ?? "otro") as Especie).slice(0, 3).map((v) => v.nombre.split(" (")[0]).join(", ")}.</p>
             {error("nombre")}
           </div>
           <div>
@@ -94,13 +95,14 @@ export function Asistente({ mascotas, mascotaInicial, hoy, cancelar, codigo }: {
             <label htmlFor={`${id}-proxima`} className="etiqueta">Próxima dosis <span className="font-normal text-tenue">(opcional)</span></label>
             <input {...campo("proxima")} type="date" min={d.aplicada} />
             {error("proxima")}
-            {d.proxima && !d.proximaManual && <p className="mt-1 text-sm text-tenue">Sugerida según el intervalo habitual. Cambiala si tu veterinario indicó otra fecha.</p>}
+            {d.proxima && !d.proximaManual && <p className="mt-1 flex items-start gap-1.5 text-sm text-tenue"><Icono n="reloj" className="mt-0.5 size-4 shrink-0" />Calculada automáticamente según el intervalo habitual. Cambiala si tu veterinario indicó otra fecha.</p>}
           </div>
           <div>
             <label htmlFor={`${id}-lote`} className="etiqueta">Número de lote <span className="font-normal text-tenue">(opcional)</span></label>
             <input {...campo("lote")} maxLength={40} placeholder="Ej. RB-2291" />
           </div>
           <button className="boton w-full">Continuar</button>
+          <Link href={cancelar} className="flex min-h-11 items-center justify-center font-semibold text-primario">Cancelar</Link>
         </form>
       ) : (
         <section className="tarjeta space-y-4" aria-busy={s.paso === "guardando"}>
@@ -109,9 +111,13 @@ export function Asistente({ mascotas, mascotaInicial, hoy, cancelar, codigo }: {
               <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-tenue">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>
             ))}
           </dl>
+          <p className="flex items-start gap-2 rounded-xl bg-info-suave p-3 text-sm">
+            <Icono n="escudo" className="mt-0.5 size-5 shrink-0 text-primario" />
+            <span><span className="block font-semibold text-primario">Podés cambiarlo después</span>El registro se puede editar o eliminar desde el historial de {mascota?.nombre}.</span>
+          </p>
           {s.paso === "error" && <div ref={aviso} tabIndex={-1} className="outline-none"><Aviso tipo="error">{s.mensaje}</Aviso></div>}
           <button className="boton w-full" disabled={s.paso === "guardando"} onClick={guardar}>
-            {s.paso === "guardando" ? "Guardando…" : s.paso === "error" ? "Reintentar" : "Guardar vacuna"}
+            {s.paso === "guardando" ? "Guardando…" : s.paso === "error" ? "Reintentar" : <><Icono n="check" />Guardar vacuna</>}
           </button>
           <button className="boton-2 w-full" disabled={s.paso === "guardando"} onClick={() => enviar({ tipo: "editar" })}>Volver y editar</button>
         </section>

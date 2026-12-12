@@ -3,14 +3,14 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Calendario } from "@/components/calendario";
 import { CitasSolicitadas } from "@/components/citas-solicitadas";
-import { Icono, Insignia, Vacio, type NombreIcono } from "@/components/ui";
+import { Avatar, Icono, Insignia, Vacio, type NombreIcono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
 import { edad, hoyCR, plazo, sumarMeses, type EstadoVacuna } from "@/lib/vacunas";
 
 const ACCESOS: { href: string; texto: string; icono: NombreIcono }[] = [
   { href: "/vacunas/nueva", texto: "Registrar vacuna", icono: "vacuna" },
   { href: "/veterinarias", texto: "Buscar veterinaria", icono: "buscar" },
-  { href: "/mascotas/nueva", texto: "Agregar mascota", icono: "mas" },
+  { href: "/veterinarias", texto: "Solicitar cita", icono: "reloj" },
   { href: "/mascotas", texto: "Compartir historial", icono: "escudo" },
 ];
 
@@ -81,7 +81,10 @@ export default async function Inicio() {
             <Suspense><CitasSolicitadas /></Suspense>
 
             <section aria-labelledby="t-proximas">
-              <h2 id="t-proximas" className="mb-2 text-xl font-semibold">Próximas fechas</h2>
+              <div className="mb-2 flex items-baseline justify-between">
+                <h2 id="t-proximas" className="text-xl font-semibold">Próximas fechas</h2>
+                <Link href="/vacunas" className="enlace text-sm">Ver calendario</Link>
+              </div>
               {pendientes?.length ? (
                 <ul className="tarjeta divide-y divide-borde py-1">
                   {pendientes.map((v) => (
@@ -108,15 +111,20 @@ export default async function Inicio() {
                 <Link href="/mascotas" className="enlace text-sm">Ver todas</Link>
               </div>
               <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-3 md:px-0">
-                {lista.map((m) => (
+                {lista.map((m, i) => (
                   <li key={m.id} className="shrink-0">
                     <Link href={`/mascotas?m=${m.id}`} className="tarjeta flex w-28 flex-col items-center gap-1 text-center md:w-auto">
-                      <span className="grid size-12 place-items-center rounded-full bg-info-suave text-primario"><Icono n="huella" className="size-6" /></span>
+                      <Avatar nombre={m.nombre} i={i} />
                       <span className="block font-semibold">{m.nombre}</span>
                       <span className="block text-xs text-tenue first-letter:uppercase">{[m.especie, edad(m.nacimiento)].filter(Boolean).join(" · ")}</span>
                     </Link>
                   </li>
                 ))}
+                <li className="shrink-0">
+                  <Link href="/mascotas/nueva" className="flex h-full w-28 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-primario p-4 font-semibold text-primario md:w-auto">
+                    <Icono n="mas" className="size-6" />Agregar
+                  </Link>
+                </li>
               </ul>
             </section>
           </div>
@@ -129,7 +137,7 @@ export default async function Inicio() {
               <ul className="grid grid-cols-2 gap-3">
                 {ACCESOS.map((a) => (
                   <li key={a.texto}>
-                    <Link href={a.href} className="flex h-full min-h-20 flex-col justify-between gap-2 rounded-2xl bg-white p-3 font-semibold ring-1 ring-borde hover:ring-primario">
+                    <Link href={a.href} className="flex h-full min-h-20 flex-col justify-between gap-2 rounded-2xl bg-info-suave p-3 font-semibold hover:ring-2 hover:ring-primario">
                       <Icono n={a.icono} className="size-6 text-primario" />
                       {a.texto}
                     </Link>

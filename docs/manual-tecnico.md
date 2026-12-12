@@ -98,7 +98,7 @@ Formato: **firma**, qué hace y quién la usa. Las páginas (`page.tsx`) son Ser
 - **`fechaCorta(iso: string | null): string`**. `dd/mm/aaaa` o `—`.
 - **`edad(nacimiento: string | null, hoy?): string`**. "4 meses", "3 años".
 - **`plazo(dias: number | null): string`**. "venció hace 16 días", "faltan 7 días", "es hoy".
-- **`abiertaAhora(horario: string | null, ahora?: Date): boolean | null`**. Interpreta "Abierto 24 horas" y "Lunes a sábado, 8:00 a.m. – 8:30 p.m." con la hora de Costa Rica; `null` si el texto no sigue ese formato. La usan el directorio y la ficha.
+- **`estadoHorario(horario, ahora?)`** devuelve `{ abierta, texto }` o `null` (texto "Abierto · cierra 8:30 p.m." o "Cerrado · abre 8:00 a.m."); `abiertaAhora` es el atajo booleano. Interpreta "Abierto 24 horas" y "Lunes a sábado, 8:00 a.m. – 8:30 p.m." con la hora de Costa Rica; `null` si el texto no sigue ese formato. La usan el directorio y la ficha.
 
 **`correo.ts`**
 - **Tipo `Recordatorio`** (`correo, dueno, mascota, vacuna, proxima_dosis, dias, clinica`).
@@ -138,7 +138,7 @@ Formato: **firma**, qué hace y quién la usa. Las páginas (`page.tsx`) son Ser
 | `ui.tsx`: `Vacio` | `({ icono, titulo, children })` | Estado vacío. | Inicio, mascotas, vacunas |
 | `ui.tsx`: `SelectorMascota` | `({ mascotas, activa, base, vertical? })` | Selector de mascotas con enlaces `?m=id`. | `mascotas`, `vacunas` |
 | `ui.tsx`: `TarjetaVacuna` | `({ v: VacunaVista, accion? })` | Tarjeta de vacuna para celular. | `vacunas` |
-| `ui.tsx`: `EstadoHorario` | `({ abierta: boolean \| null })` | "Abierta ahora" o "Cerrada ahora"; nada si es `null`. | directorio, ficha |
+| `ui.tsx`: `EstadoHorario` | `({ estado: { abierta, texto } \| null })` | "Abierto · cierra 8:30 p.m." o "Cerrado · abre 8:00 a.m."; nada si es `null`. | directorio, ficha |
 
 Hooks: el proyecto no define hooks propios. Usa los de React (`useActionState`, `useReducer`, `useSyncExternalStore`, `useEffect`, `useRef`, `useId`, `useState`) y de Next.js (`useRouter`, `usePathname`, `useSearchParams`).
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EstadoHorario, Icono } from "@/components/ui";
 import { sesion } from "@/lib/supabase";
-import { abiertaAhora } from "@/lib/vacunas";
+import { estadoHorario } from "@/lib/vacunas";
 import { Mapa } from "@/components/mapa";
 
 export default async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
@@ -18,7 +18,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
         <h1 className="text-2xl font-bold">{c.nombre}</h1>
         <p className="flex items-center gap-1.5 text-tenue"><Icono n="mapa" className="size-4" />{c.direccion}</p>
         <p className="flex flex-wrap gap-2">
-          <EstadoHorario abierta={abiertaAhora(c.horario)} />
+          <EstadoHorario estado={estadoHorario(c.horario)} />
           {c.atiende_24h && <span className="rounded-md bg-error-suave px-2 py-0.5 text-xs font-semibold text-error">Emergencias 24/7</span>}
         </p>
         <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3">
